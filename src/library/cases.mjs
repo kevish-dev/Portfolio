@@ -27,7 +27,7 @@ export const cases = {
     role: 'University networking team member',
     sections: [
       ['Two ways to see a switch', 'We pointed a private name at a standby server and watched two things. A fresh DNS query told us which address the resolver returned. An HTTPS request told us which server actually answered the client.'],
-      ['Why did the old page still load?', 'Our resolvers advertised a 30-second time to live. In one run, a fresh query showed the standby address at 00:03:36. The first normal macOS HTTPS request showing standby came at 00:04:09. The 33-second gap is an observation from that run, not a fixed switchover time.'],
+      ['Why did the old page still load?', 'Our resolvers advertised a 30-second time to live. In one run, a fresh query showed the standby address at 00:03:36. The first normal macOS HTTPS request showing standby came at 00:04:09. That run showed a 33-second gap. Cache age and request timing can change the result.'],
       ['What a backup resolver covers', 'A second resolver can answer when the first one stops responding. The client still needs a working nginx server and an available backend. We checked the layers separately so a working lookup wouldn’t hide an application outage.']
     ], related: ['unchartedos','mips-memory']
   },

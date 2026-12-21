@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { projects, type Project } from '@/data/projects'
 import ListenPreview from './ListenPreview'
-
 import { CheckpointArt, SessionArt } from './ProjectArt'
 
 const category = (slug: string) => catalog.find(p => p.slug === slug)?.type

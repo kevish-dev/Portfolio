@@ -23,13 +23,13 @@ export const projects = [
     tags: ['Swift', 'AppKit', 'Core Audio'], repo: github + '/UnchartedOS'
   },
   {
-    name: 'PeerSupport', slug: 'peersupport', type: 'Client', color: 'blue', mark: 'PS',
+    name: 'PeerSupport', slug: 'peersupport', repositoryName: 'PeerSupport', type: 'Client', color: 'blue', mark: 'PS',
     summary: 'I connected mentor availability, payments and live video calls for students preparing for the CAT exam.',
     text: 'I built the flow from finding a mentor and booking a time slot to paying and joining a video session. Mentors manage availability and bookings from their dashboard.',
     tags: ['Next.js', 'Socket.IO', 'Agora'], live: 'https://peersupport.space/'
   },
   {
-    name: 'Hangover Trails', slug: 'hangover-trails', type: 'Client', color: 'sand', mark: 'HT',
+    name: 'Hangover Trails', slug: 'hangover-trails', repositoryName: 'Hangover', type: 'Client', color: 'sand', mark: 'HT',
     summary: 'Trip bookings, traveler lists and payments in one operations dashboard.',
     text: 'I connected the booking website to the travel team’s CRM. The same system handles trip itineraries, traveler details, payment records and day-to-day operations.',
     tags: ['React', 'PostgreSQL', 'Razorpay'], live: 'https://hangovertrails.com/'
@@ -77,7 +77,7 @@ export const projects = [
     tags: ['JavaScript', 'React', 'Tailwind CSS'], repo: github + '/Health-UP', live:'https://health-up-weld.vercel.app/'
   },
   {
-    name: 'Neutron 2.0 (2025)', slug: 'neutron-2025', type: 'Community', image: 'neutron',
+    name: 'Neutron 2.0 (2025)', slug: 'neutron-2025', repositoryName: 'neutron2.0-Windows95', type: 'Community', image: 'neutron',
     summary: 'The website for our university tech festival.',
     text: 'I worked with the organizing team on event information, schedules and registration. My part included the interactive frontend and APIs for the festival site.',
     tags: ['React', 'Tailwind CSS', 'APIs'], live:'https://neutron2-0-windows95.vercel.app/'

@@ -35,8 +35,8 @@
 .session-ticket div span { flex:1; text-align:center; font:13px var(--mono); padding:10px 0; border-radius:7px; background:#f6f4f2; transition:background .2s; }
 .session-ticket [data-active=true] { background:#b04200; color:white; }
 .session-ticket i { width:7px; height:7px; border-radius:50%; background:#f77323; }
-.featured .music-scene { height:100%; aspect-ratio:auto; flex:1; }
-.featured .session-scene { flex:1; }
+.featured .music-scene { aspect-ratio:auto; pointer-events:none; }
+.featured .session-scene,.featured .music-scene { min-height:260px; }
 .featured .player { max-width:95%; gap:10px; padding:12px; }
 @media(max-width:850px) {
   .featured .record { width:46px; }
@@ -85,9 +85,9 @@
 .digits span { position:relative; background:white; border:2px solid; text-align:center; width:11%; font:bold clamp(18px,5vw,42px)/1.5 var(--mono); animation:unpack .4s ease-out both; }
 .digits i { position:absolute; top:105%; width:18px; height:15px; left:calc(50% - 9px); background:#fa6406; border:3px solid #52250c; box-shadow:-5px 7px #52250c,5px 7px #52250c; }
 .digits i::after { content:""; position:absolute; width:3px; height:4px; top:2px; left:2px; background:#532514; box-shadow:6px 0 #532514; }
-.desktop { background:linear-gradient(140deg,#fff2d8,#e7c5a3); padding:0; }
-.desktop svg { width:min(100%,510px); }
-.desktop path { transition:d .24s ease-out; }
+.carpet-stage { background:linear-gradient(140deg,#fff2d8,#e7c5a3); padding:0; }
+.carpet-stage svg { width:min(100%,510px); }
+.carpet-stage path { transition:d .24s ease-out; }
 .rug-fold { filter:drop-shadow(-3px 6px 4px #41140880); }
 @keyframes unpack { from { opacity:.4; translate:0 8px; } }
 @media(max-width:500px) {

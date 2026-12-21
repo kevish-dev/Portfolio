@@ -1,12 +1,12 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
-import { ArrowRight, Check, FileText, Folder, Monitor, Server, UserRound } from 'lucide-react'
+import { ArrowRight, FileText, Folder, Monitor, Server, UserRound } from 'lucide-react'
 import { CheckpointArt, SessionArt, slots } from './ProjectArt'
 
 function Example({ title, children }: { title: string, children: ReactNode }) {
   return <section className="sync-demo case-example" aria-label={title}>
-    <small>Interactive example · Sample data only</small>
+    <small>Interactive example · Sample data</small>
     <h2>{title}</h2>
     {children}
   </section>
@@ -131,7 +131,7 @@ function Carpet() {
   const x = 350 - lift * 2.5
   const y = 20 + lift * 1.65
   return <Example title="Lift the corner of the rug">
-    <div className="sample-stage desktop" aria-hidden="true">
+    <div className="sample-stage carpet-stage" aria-hidden="true">
       <svg viewBox="0 0 400 210">
         <defs>
           <pattern id="weave" width="32" height="32" patternUnits="userSpaceOnUse">

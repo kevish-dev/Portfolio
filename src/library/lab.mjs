@@ -8,6 +8,7 @@ const go=(key,title=label(key))=>`<a href="../${paths[key]}">${title}</a>`
 const image=(file,alt)=>`<figure><img src="../images/${file}.webp" alt="${alt}" loading="lazy"><figcaption>${alt}</figcaption></figure>`
 const references={
   proof:[
+    ['Context-Portal recovery example',github+'/Context-Portal/blob/main/docs/recovery.md'],
     ['Scheduled audio tests',github+'/UnchartedOS/blob/main/UnchartedOSTests/ListeningSessionTests.swift'],
     ['Desktop mini player · 3d83efd',github+'/UnchartedOS/commit/3d83efd83aade5705b6aee5ae63a212bfdc56914'],
     ['Lyrics seeking · b2791ef',github+'/UnchartedOS/commit/b2791ef346c628b6852fbc3792e8ce814a6f6c62'],

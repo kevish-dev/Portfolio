@@ -1,3 +1,4 @@
+import { projects } from '@/library/content.mjs'
 import StructuredData from '@/components/StructuredData'
 import Banner from '@/components/Banner'
 import Link from 'next/link'
@@ -33,7 +34,7 @@ export default function AboutPage() {
           <a href="https://github.com/DCODE-HQ/DCODE-platform/pull/17">DCODE data model changes ↗</a>
           <a href="https://github.com/DCODE-HQ/DCODE-platform/pull/31">Contact page styling fix ↗</a>
         </div>
-        <GitHubContributions />
+        <GitHubContributions order={projects.map(p => p.repositoryName || p.repo?.split('/').pop() || p.slug)} />
       </section>
     </PageShell>
   )

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { excludedRepo, displayedRepositories } from "@/library/repositories.mjs";
 import { GITHUB_USERNAME } from "@/data/site";
 
 interface GitHubStats {
@@ -58,7 +59,7 @@ interface StarredRepo {
   };
 }
 
-export default function GitHubContributions() {
+export default function GitHubContributions({ order }: { order: string[] }) {
   const [stats, setStats] = useState<GitHubStats | null>(null);
   const [contributions, setContributions] = useState<ContributionWeek[]>([]);
   const [totalContributions, setTotalContributions] = useState(0);
@@ -249,7 +250,7 @@ export default function GitHubContributions() {
       );
       const data = await response.json();
       if (Array.isArray(data)) {
-        setRepositories(data);
+        setRepositories(displayedRepositories(data, order));
       }
     } catch (error) {
       console.error("Error fetching repositories:", error);
@@ -300,7 +301,7 @@ export default function GitHubContributions() {
       );
       const data = await response.json();
       if (Array.isArray(data)) {
-        setStarredRepos(data);
+        setStarredRepos(data.filter(repo => !excludedRepo.test(repo.name)));
       }
     } catch (error) {
       console.error("Error fetching starred repos:", error);

@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "indexing:projects": "node scripts/indexing-projects.mjs",
     "generate": "node scripts/discovery.mjs",
     "predev": "npm run generate",
     "prebuild": "npm run generate",

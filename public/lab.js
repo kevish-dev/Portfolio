@@ -1,5 +1,6 @@
 'use strict';
 (()=>{
+ const excludedRepo=new RegExp(document.currentScript?.dataset.excludedRepo || '(?!)','i')
  const scope=document.currentScript?.parentElement
  if(!scope?.isConnected)return
  const $=selector=>scope.querySelector(selector)
@@ -65,7 +66,7 @@ async function contributions(){
 }
 async function pullRequests(){
   const data=await readData('https://api.github.com/search/issues?q=is%3Apr+is%3Amerged+author%3Akevish-dev+-user%3Akevish-dev&sort=updated&order=desc&per_page=50')
-  const rows = data.items.filter(p=>p.pull_request?.merged_at && /^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+$/.test(p.html_url))
+  const rows = data.items.filter(p=>!excludedRepo.test(p.html_url) && p.pull_request?.merged_at && /^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+$/.test(p.html_url))
     .sort((a,b)=>b.pull_request.merged_at.localeCompare(a.pull_request.merged_at))
     .slice(0,$('.hero')?8:50)
   if(!rows.length)return
@@ -365,13 +366,14 @@ if($('#pulls'))pullRequests().catch(()=>{})
        })
        show('Portfolio',[el('p',catalog.projects.length+' project studies · '+catalog.projects.filter(x=>x.type==='Client').length+' client projects · '+catalog.articles.length+' articles')])
      }
-     if(key==='activity')job('Public events',gh+'/events/public?per_page=20',items=>items.map(e=>link(e.created_at.slice(0,10)+' · '+e.type.replace(/Event$/,'')+' · '+e.repo.name,'https://github.com/'+e.repo.name)))
+     if(key==='activity')job('Public events',gh+'/events/public?per_page=20',items=>items.filter(e=>!excludedRepo.test(e.repo.name)).map(e=>link(e.created_at.slice(0,10)+' · '+e.type.replace(/Event$/,'')+' · '+e.repo.name,'https://github.com/'+e.repo.name)))
      if(key==='contributions')job('Merged pull requests','https://api.github.com/search/issues?q=is%3Apr+is%3Amerged+author%3Akevish-dev&per_page=60&sort=updated',data=>{
        const select=el('select'),list=el('div',null,'data-list')
        select.setAttribute('aria-label','Repository')
+       const visible=data.items.filter(x=>!excludedRepo.test(x.html_url))
        const repo=x=>x.html_url.split('/').slice(3,5).join('/')
-       for(const n of ['All repositories',...new Set(data.items.map(repo))])select.add(new Option(n,n))
-       select.onchange=()=>list.replaceChildren(...data.items.filter(x=>!select.selectedIndex||repo(x)===select.value).map(x=>link(repo(x)+' #'+x.number+' · '+x.title,x.html_url)))
+       for(const n of ['All repositories',...new Set(visible.map(repo))])select.add(new Option(n,n))
+       select.onchange=()=>list.replaceChildren(...visible.filter(x=>!select.selectedIndex||repo(x)===select.value).map(x=>link(repo(x)+' #'+x.number+' · '+x.title,x.html_url)))
        select.onchange()
        return [select,list]
      })

@@ -122,3 +122,34 @@ test('the audit keeps evidence and search metadata aligned',()=>{
   assert.match(read('llms-full.txt'), /ring.write\(data, at: time - presentationLatency\)/)
   assert.doesNotMatch(read('llms-full.txt'), /loveleetcode\.in|leetcode\.kevish\.dev|LoveLeetCode/)
 })
+
+test('project discovery follows the activity list and retains the existing canonical paths', () => {
+  const order = [
+    'context-portal', 'unchartedos', 'peersupport', 'hangover-trails', 'moneyiq',
+    'computer-networks', 'fitout', 'herocount', 'carpet-studio', 'love-leetcode', 'health-up',
+  ]
+  assert.deepEqual(projects.slice(0,order.length).map(p => p.slug),order)
+  assert.deepEqual(indexable.filter(key => pages[key].project), projects.map(p => p.slug))
+  const items = structured('Projects').mainEntity.itemListElement
+  assert.deepEqual(items.map(p => p.url), projects.map(p => absolute(p.slug)))
+  const list = read('llms.txt')
+  let previous = -1
+  for (const slug of order) {
+    const position = list.indexOf('('+absolute(slug)+')')
+    assert.ok(position > previous,slug)
+    previous = position
+    assert.ok(read(paths[slug]+'index.md').includes(absolute(slug)))
+  }
+  for (const file of ['projects.json','llms-full.txt','context.md','resume.json']) {
+    assert.doesNotMatch(read(file),/token[-_ ]?headroom/i)
+  }
+})
+
+test('GitHub feeds omit excluded repositories and retain recency within unranked work', async () => {
+  const { displayedRepositories, excludedRepo } = await import('../src/library/repositories.mjs')
+  const sample = ['Other','token-headroom','PeerSupport','Another','TokenHeadroom','Context-Portal']
+  assert.deepEqual(displayedRepositories(sample.map(name=>({ name })), ['context-portal','peersupport'])
+    .map(p=>p.name), ['Context-Portal','PeerSupport','Other','Another'])
+  assert.ok(excludedRepo.test('kevish-dev/Token-Headroom'))
+  assert.ok(excludedRepo.test('https://github.com/kevish-dev/token-headroom/pull/1'))
+})

@@ -59,7 +59,7 @@ function profilePage(key,root){
     <h2>Where I contribute</h2>
     <p>I co-developed ${link(root,'dcode')} with a club member. My contributions include backend models, contribution processing, interface fixes and documentation. The <a href="${pages.dcode.project.repo}">DCODE repository</a> belongs to the community organization.</p>
     <h2>Public code to explore</h2>
-    <p>For Swift and audio scheduling, start with the <a href="${github}/UnchartedOS">UnchartedOS repository</a> and its listening-session tests. For a smaller example of a web API, see how <a href="${github}/marvel-counter">HeroCount</a> turns a Redis value into an SVG. My <a href="${github}/love-leetcode-platform">Love LeetCode frontend</a> shows how I organize a coding practice interface.</p>
+    <p>For a local developer tool, see how ${link(root,'context-portal')} records an interrupted task. For Swift and audio scheduling, start with the <a href="${github}/UnchartedOS">UnchartedOS repository</a> and its listening-session tests. For a smaller example of a web API, see how <a href="${github}/marvel-counter">HeroCount</a> turns a Redis value into an SVG. My <a href="${github}/love-leetcode-platform">Love LeetCode frontend</a> shows how I organize a coding practice interface.</p>
   </article>`+section('Merged pull requests',pulls,'pulls-list',view('GitHub',github))
   if(key==='Sitemap')return section('Portfolio',links(root,indexable.filter(k=>!['Sitemap','Blog','Projects'].includes(k)&&!pages[k].project&&!posts[k]&&!pages[k].group)),'portfolio')+
     section('Projects',links(root,projects.map(p=>p.slug)),'cases',view('All projects',root+'projects/'))+

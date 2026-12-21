@@ -72,8 +72,6 @@
   html[data-theme=dark] :is(body,.quick-links,.search-row input,.contact-content input,.contact-content textarea,.resume-page header) { background:var(--bg); color:var(--ink) }
   html[data-theme=dark] :is(.site-header nav,.hero .role,.bio,.quiet,.featured p,.row p,.about-bio,.contact-content>p,.inner article p,.inner article li,.text-gray-700,.text-gray-600,.text-neutral-600,.tool-list p,.skill-details summary,.resume-page header a:not(.solid)) { color:var(--muted) }
   html[data-theme=dark] :is(#quick-links,.destinations a[data-selected],.tool-list>div) { background:var(--raised); box-shadow:none; border-color:var(--rule) }
-  html[data-theme=dark] .code div { color:#332018 }
-  html[data-theme=dark] .code span { color:#bc4600 }
   html[data-theme=dark] .solid { color:#151515; background:var(--orange) }
 }
 @media (max-width:680px) {

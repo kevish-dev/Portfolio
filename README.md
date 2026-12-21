@@ -10,6 +10,7 @@ Use Node.js 22.9 or later and npm. Run `npm ci` and `npm run dev`, then open [th
 
 The public directory lives at `/sitemap`. Edit the public records in `src/library` and the featured project details in `src/data/projects.ts`. The catalog controls paths, article relationships and indexing. Mark utilities without substantial static content as `noindex`. Only publish text intended for public distribution.
 
+- `npm run indexing:projects` prints the project URLs in Search Console inspection order. Change the order in `src/library/content.mjs` to update this list, the featured trio and the archive together. Check current coverage in Search Console before requesting a crawl. The command makes no submissions.
 - `npm run generate` builds the search index, generated page fragments, Markdown, RSS, JSON Feed, vCard and public MCP resources. It runs automatically before development and production builds. Rerun it after editing the catalog during development.
 - `npm test` verifies discovery, local search, the five read-only MCP resources and isolated guestbook moderation.
 - `node scripts/check-pages.mjs http://127.0.0.1:3000` checks a running production build for reachable pages, unique titles and descriptions, headings, canonical URLs, structured data, images and sitemap membership.
