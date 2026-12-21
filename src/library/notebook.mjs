@@ -89,7 +89,7 @@ export const notes = {
   ],
   hire:[
     ['For a backend team','Start with DCODE for contribution processing and Hangover Trails for the relationship between bookings, payments and operations. My work includes database design, API implementation, deployments and maintenance.'],
-    ['For a product or developer tools team','UnchartedOS shows how I approach native interfaces and timing. Love LeetCode shows how I connect an editor, an execution service and learner progress in a web product.'],
+    ['For a product or developer tools team','Context-Portal shows how I preserve progress between coding sessions. UnchartedOS shows how I approach native interfaces and audio timing.'],
     ['For applied AI work','At SortMyPrep I worked on document extraction and quality checks. In GDMI I added assisted data entry with a manual fallback. Ask me how I decide which output needs human review.']
   ],
   leadership:[
@@ -106,7 +106,7 @@ export const notes = {
     ['Professional references','My SortMyPrep internship included a written recommendation covering document processing and data validation. Please contact me to discuss a reference. I keep private recommendation letters and contact details off the site.']
   ],
   short:[
-    ['Two projects to start with','I built UnchartedOS for synchronized playback across Macs and co-built DCODE for open source contributors. For clients, I’ve connected payments, booking flows and operational dashboards.'],
+    ['Two projects to start with','I built Context-Portal to resume interrupted Codex tasks and UnchartedOS for synchronized playback across Macs. For clients, I’ve connected payments, booking flows and operational dashboards.'],
     ['Background','I study Artificial Intelligence at Newton School of Technology and Rishihood University. My internship experience includes AI document processing at SortMyPrep and payment workflows at Kixar.']
   ]
 }

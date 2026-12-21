@@ -8,7 +8,14 @@ export const social = [
   ['mail', 'Email', email, 'mailto:' + email]
 ]
 
+// Editorial order drives featured work, case navigation, search and public exports.
 export const projects = [
+  {
+    name: 'Context-Portal', slug: 'context-portal', type: 'Independent', mark: 'CP', color: 'sand',
+    summary: 'A local checkpoint that lets me pick up a Codex task after the chat is gone.',
+    text: 'I built a Python tool that saves a task’s requirements, progress and next action alongside a reference to its Git project. When I start a new Codex session, I can compare that checkpoint with the files on disk.',
+    tags: ['Python', 'Git', 'Codex'], repo: github + '/Context-Portal'
+  },
   {
     name: 'UnchartedOS', slug: 'unchartedos', image: 'unchartedos', type: 'Independent',
     summary: 'Shared playback and timed lyrics on macOS.',
@@ -16,40 +23,58 @@ export const projects = [
     tags: ['Swift', 'AppKit', 'Core Audio'], repo: github + '/UnchartedOS'
   },
   {
-    name: 'DCODE', slug: 'dcode', image: 'dcode', type: 'Community',
-    summary: 'Year-round open source contributions.',
-    text: 'I co-built a platform for DevClub where developers find repositories and track pull requests. I used MongoDB aggregation, indexes and batched writes to cut redundant database work.',
-    tags: ['React', 'Node.js', 'MongoDB'], repo: 'https://github.com/DCODE-HQ/DCODE-platform'
+    name: 'PeerSupport', slug: 'peersupport', type: 'Client', color: 'blue', mark: 'PS',
+    summary: 'I connected mentor availability, payments and live video calls for students preparing for the CAT exam.',
+    text: 'I built the flow from finding a mentor and booking a time slot to paying and joining a video session. Mentors manage availability and bookings from their dashboard.',
+    tags: ['Next.js', 'Socket.IO', 'Agora'], live: 'https://peersupport.space/'
   },
   {
-    name: 'Love LeetCode', slug: 'love-leetcode', image: 'loveleetcode', type: 'Independent',
+    name: 'Hangover Trails', slug: 'hangover-trails', type: 'Client', color: 'sand', mark: 'HT',
+    summary: 'Trip bookings, traveler lists and payments in one operations dashboard.',
+    text: 'I connected the booking website to the travel team’s CRM. The same system handles trip itineraries, traveler details, payment records and day-to-day operations.',
+    tags: ['React', 'PostgreSQL', 'Razorpay'], live: 'https://hangovertrails.com/'
+  },
+  {
+    name: 'MoneyIQ', slug: 'moneyiq', type: 'Independent', mark: 'IQ', color: 'gold',
+    summary: 'Shared bills and freelance payments, tracked offline on iPhone and iPad.',
+    text: 'I built MoneyIQ around two questions. After a shared expense, who owes whom? After a client pays an installment, what is still due? Both ledgers work on the device without an account.',
+    tags: ['Swift', 'SwiftUI', 'SwiftData'], repo: github + '/MoneyIQ'
+  },
+  {
+    name: 'computer-networks', slug: 'computer-networks', type: 'University', mark: 'CN', color: 'blue',
+    summary: 'A three-Mac lab for testing DNS changes and service failover.',
+    text: 'Our team ran a private web service across three Macs. We compared DNS replies with the page a client actually received while moving traffic between the primary and standby servers.',
+    tags: ['DNS', 'nginx', 'Express', 'HTTPS'], repo: github + '/computer-networks'
+  },
+  {
+    name: 'FitOut', slug: 'fitout', type: 'Independent', mark: 'FO', color: 'sand',
+    summary: 'A native iPhone fitness app that starts with an on-device profile.',
+    text: 'I’m building FitOut in SwiftUI. A person can set a goal, leave onboarding partway through and return to the saved draft. The profile works without HealthKit access or an AI model.',
+    tags: ['Swift', 'SwiftUI', 'SwiftData'], repo: github + '/FitOut'
+  },
+  {
+    name: 'marvel-counter (HeroCount)', slug: 'herocount', type: 'Independent', color: 'red', mark: 'HC',
+    summary: 'Animated visitor counters for developer profiles.',
+    text: 'I built a serverless API that increments a persistent counter and returns an embeddable SVG. Redis stores the counts and supports rate limiting.',
+    tags: ['Node.js', 'Redis', 'Vercel'], repo: github + '/marvel-counter', live: 'https://herocount.kevish.dev/'
+  },
+  {
+    name: 'carpet-studio', slug: 'carpet-studio', type: 'Independent', mark: 'CS', color: 'red',
+    summary: 'A woven cover for Mac desktop icons. Lift a corner to peek underneath.',
+    text: 'I built Carpet Studio as a macOS menu bar app. Drag the rug over a pile of desktop icons, resize it to fit and pull back a corner when you need a file. Everything stays where Finder left it.',
+    tags: ['Swift', 'AppKit', 'macOS'], repo: github + '/carpet-studio'
+  },
+  {
+    name: 'Love LeetCode platform', slug: 'love-leetcode', image: 'loveleetcode', type: 'Independent',
     summary: 'A place to practice data structures and algorithms.',
     text: 'I built a coding practice platform with curated problems, custom playlists and progress tracking. By December 2026, 200+ people had registered. I used Monaco Editor for editing and Judge0 for test execution.',
     tags: ['Next.js', 'PostgreSQL', 'Judge0'], repo: github + '/love-leetcode-platform'
   },
   {
-    name: 'Hangover Trails', slug: 'hangover-trails', type: 'Client', color: 'sand', mark: 'HT',
-    summary: 'Trip booking and travel operations.',
-    text: 'I connected the booking website to the travel team’s CRM. The same system handles trip itineraries, traveler details, payment records and day-to-day operations.',
-    tags: ['React', 'PostgreSQL', 'Razorpay'], live: 'https://hangovertrails.com/'
-  },
-  {
-    name: 'PeerSupport', slug: 'peersupport', type: 'Client', color: 'blue', mark: 'PS',
-    summary: 'A mentorship marketplace for CAT aspirants.',
-    text: 'I built the flow from finding a mentor and booking a time slot to paying and joining a video session. Mentors manage availability and bookings from their dashboard.',
-    tags: ['Next.js', 'Socket.IO', 'Agora'], live: 'https://peersupport.space/'
-  },
-  {
-    name: 'GDMI', slug: 'gdmi', type: 'Client', color: 'gold', mark: 'GD',
-    summary: 'AI-assisted jewellery valuation.',
-    text: 'I built a calculator that reads jewellery tags and lets staff check or enter the details by hand. The app combines those inputs with rates and keeps a valuation history.',
-    tags: ['TypeScript', 'React', 'Firestore'], live: 'https://gdmi.in/'
-  },
-  {
-    name: 'HeroCount', slug: 'herocount', type: 'Independent', color: 'red', mark: 'HC',
-    summary: 'Animated visitor counters for developer profiles.',
-    text: 'I built a serverless API that increments a persistent counter and returns an embeddable SVG. Redis stores the counts and supports rate limiting.',
-    tags: ['Node.js', 'Redis', 'Vercel'], repo: github + '/marvel-counter', live: 'https://herocount.kevish.dev/'
+    name: 'Health-UP', slug: 'health-up', type: 'Independent', image: 'health-up',
+    summary: 'A dashboard for workout plans and progress.',
+    text: 'I built the React frontend for a fitness tracker. It brings workout plans, nutrition records and progress views into a single signed-in experience.',
+    tags: ['JavaScript', 'React', 'Tailwind CSS'], repo: github + '/Health-UP', live:'https://health-up-weld.vercel.app/'
   },
   {
     name: 'Neutron 2.0 (2025)', slug: 'neutron-2025', type: 'Community', image: 'neutron',
@@ -58,10 +83,16 @@ export const projects = [
     tags: ['React', 'Tailwind CSS', 'APIs'], live:'https://neutron2-0-windows95.vercel.app/'
   },
   {
-    name: 'Health Up', slug: 'health-up', type: 'Independent', image: 'health-up',
-    summary: 'A dashboard for workout plans and progress.',
-    text: 'I built the React frontend for a fitness tracker. It brings workout plans, nutrition records and progress views into a single signed-in experience.',
-    tags: ['JavaScript', 'React', 'Tailwind CSS'], repo: github + '/Health-UP', live:'https://health-up-weld.vercel.app/'
+    name: 'DCODE', slug: 'dcode', image: 'dcode', type: 'Community',
+    summary: 'Year-round open source contributions.',
+    text: 'I co-built a platform for DevClub where developers find repositories and track pull requests. I used MongoDB aggregation, indexes and batched writes to cut redundant database work.',
+    tags: ['React', 'Node.js', 'MongoDB'], repo: 'https://github.com/DCODE-HQ/DCODE-platform'
+  },
+  {
+    name: 'GDMI', slug: 'gdmi', type: 'Client', color: 'gold', mark: 'GD',
+    summary: 'AI-assisted jewellery valuation.',
+    text: 'I built a calculator that reads jewellery tags and lets staff check or enter the details by hand. The app combines those inputs with rates and keeps a valuation history.',
+    tags: ['TypeScript', 'React', 'Firestore'], live: 'https://gdmi.in/'
   },
   {
     name: 'MIPS memory interface', slug: 'mips-memory', type: 'University', color: 'blue', mark: 'IO',

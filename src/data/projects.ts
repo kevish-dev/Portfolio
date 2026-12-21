@@ -76,12 +76,12 @@ const existing: Project[] = [
   },
 ]
 
-export const projects: Project[] = [
-  ...existing,
-  ...archive.filter(p => !existing.some(old => old.slug === p.slug)).map(p => ({
+export const projects: Project[] = archive.map(p => {
+  const detail = existing.find(item => item.slug === p.slug)
+  return detail ? { ...detail, title: p.name } : {
     slug: p.slug, title: p.name, summary: p.summary, description: p.text,
     technologies: p.tags, liveDemo: p.live ?? null, sourceCode: p.repo ?? null,
-  })),
-]
+  }
+})
 
-export const getProject = (slug: string) => projects.find((p) => p.slug === slug)
+export const getProject = (slug: string) => projects.find(p => p.slug === slug)

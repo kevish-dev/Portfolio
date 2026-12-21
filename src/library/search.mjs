@@ -3,11 +3,11 @@ import {projects,work,community,education} from './content.mjs'
 import {paragraphs} from './lab.mjs'
 
 const areas={
-  'Native macOS':['unchartedos','internals','Article'],
+  'Native macOS':['unchartedos','carpet-studio','internals','Article'],
   'Open source':['dcode','OpenSource','leadership','herocount'],
-  'Backend':['dcode','hangover-trails','peersupport','herocount','Experience'],
+  'Backend':['peersupport','hangover-trails','dcode','herocount','Experience'],
   'AI':['gdmi','OCR','Experience'],
-  'Python':['OCR','Experience'], 'Django':['OCR','Experience'],
+  'Python':['context-portal','OCR','Experience'], 'Django':['OCR','Experience'],
   'OCR':['OCR','gdmi'],'Payments':['hangover-trails','peersupport','Experience'],
   'Redis':['herocount','Counter'], 'SQL':['hangover-trails','love-leetcode','peersupport'],
   'Next.js':['peersupport','love-leetcode'],'Node.js':['dcode','hangover-trails','herocount'],

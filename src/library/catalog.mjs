@@ -53,6 +53,7 @@ export const posts = {
 }
 export const questions = [
   ['Who is Kevish Sewliya?', 'I’m a software engineer in India working on backend systems, developer tools and native macOS applications. I also build software for clients and study Artificial Intelligence at Newton School of Technology and Rishihood University.', 'About'],
+  ['What is Context-Portal?', 'I built Context-Portal to resume interrupted Codex tasks from a saved local checklist. It records what changed, what passed and what to do next.', 'context-portal'],
   ['Which project did you build independently in Swift?', 'I built UnchartedOS in Swift for desktop and lock-screen playback controls and synced lyrics. Listen Together shares audio with up to eight guest Macs on the same local network.', 'unchartedos'],
   ['How does audio sync work?', 'In UnchartedOS, the host schedules playback in advance. Each guest translates the target to its own clock, then subtracts its output latency to find the render deadline. A chunk that arrives too late can leave a gap.', 'sync'],
   ['What was your role in DCODE?', 'I co-developed DCODE with a fellow DevClub member. My work included backend setup, data modeling and processing GitHub activity with MongoDB aggregation and batch writes.', 'dcode'],
@@ -63,9 +64,9 @@ export const questions = [
 ]
 
 export const pages = {
-  Home:{path:'',title:name+' — Backend and macOS Software Engineer',description:'Kevish Sewliya builds backend systems, macOS apps and developer tools. Explore UnchartedOS, Love LeetCode and DCODE, or view his résumé.'},
+  Home:{path:'',title:name+' — Backend and macOS Software Engineer',description:'Kevish Sewliya builds backend systems, macOS apps and developer tools. Explore Context-Portal, UnchartedOS and PeerSupport, or view his résumé.'},
   About:{path:'about/',title:'About Kevish Sewliya — Software Engineer',description:'I’m Kevish Sewliya, a software engineer and AI student at Newton School of Technology and Rishihood University. I work on backend systems and native Mac apps.'},
-  Projects:{path:'projects/',title:'Backend, macOS and Developer Tools',description:'Engineering case studies by Kevish Sewliya, including UnchartedOS, DCODE, Love LeetCode, client platforms and a MIPS memory interface.'},
+  Projects:{path:'projects/',title:'Backend, macOS and Developer Tools',description:'Engineering case studies by Kevish Sewliya, from Context-Portal and UnchartedOS to mentor bookings at PeerSupport and travel operations at Hangover Trails.'},
   Experience:{path:'experience/',title:'Experience and education',description:'My engineering work for clients, internships at SortMyPrep and Kixar, DevClub leadership and studies at Newton School of Technology.'},
   OpenSource:{path:'open-source/',title:'Open source and DevClub',description:'How I work with student developers at DevClub, co-built DCODE and share native macOS software and developer tools on GitHub.'},
   Resume:{path:'resume/',title:'Software Engineering Résumé',description:'Kevish Sewliya’s printable résumé with software engineering experience, technical skills, selected projects, education and professional contact details.'},

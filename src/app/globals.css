@@ -121,7 +121,7 @@ body:has(.quick-links[open]) { overflow: hidden; }
 .section-head a:hover svg { transform: translateX(3px); }
 .quiet:hover svg { transform: translateY(3px); }
 .featured p,.row p { color: var(--muted); letter-spacing: -.015em; line-height: 1.55; margin-top: 4px; }
-.art,.music-scene { display: grid; place-items: center; position: relative; border-radius: 16px; overflow: hidden; }
+.music-scene { display: grid; place-items: center; position: relative; border-radius: 16px; overflow: hidden; }
 .music-scene { width: 100%; aspect-ratio: 1000/360; min-height: 260px; background: #ffb981; }
 .landscape { position: absolute; inset: 0; height: 100%; width: 100%; }
 .player {
@@ -171,16 +171,6 @@ body:has(.quick-links[open]) { overflow: hidden; }
 .player[data-playing=true] .levels i { animation: meter .65s ease-in-out alternate infinite; }
 @keyframes spin-record { to { transform: rotate(360deg); } }
 @keyframes meter { from { transform: scaleY(.4); } to { transform: scaleY(1.3); } }
-.art { aspect-ratio: 1.85; }
-.branches { background: radial-gradient(#dbdad7 .8px,transparent .9px) center/14px 14px,#f7f7f5; }
-.branches svg { width: 100%; }
-.commits { transition: transform .3s; }
-.featured:hover .commits { transform: translateX(14px); }
-.code { background: #fff0e4; }
-.code div { background: white; border-radius: 12px; box-shadow: 0 12px 28px #b0501314; padding: 22px 28px; font: 14px/1.9 Menlo,monospace; }
-.code span { color: var(--link); }
-.code i { display: inline-block; height: 1em; width: 2px; background: var(--orange); vertical-align: middle; margin-left: 4px; }
-.featured:hover .code i { animation: blink .6s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
 .rows { margin-top: 84px; }

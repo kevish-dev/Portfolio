@@ -3,6 +3,7 @@ import './globals.css'
 import './lab.css'
 import './library.css'
 import './audit.css'
+import './projects.css'
 import InteractionAudio from '@/components/InteractionAudio'
 import ViewTracker from '@/components/ViewTracker'
 import {

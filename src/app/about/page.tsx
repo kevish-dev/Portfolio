@@ -22,7 +22,7 @@ export default function AboutPage() {
       <Banner />
       <div className="about-bio flex max-w-2xl flex-col gap-5">
         <p>I’m Kevish Sewliya, a software engineer in India. I build backend systems, native Mac apps and developer tools. I’ve also worked on booking platforms for clients, pricing at Kixar and document processing at SortMyPrep.</p>
-        <p>I built <Link href="/projects/love-leetcode">Love LeetCode</Link> for people practicing algorithms. More than 200 people have registered. I also helped build <Link href="/projects/dcode">DCODE</Link> with a fellow developer at DevClub so students could keep contributing to open source throughout the year.</p>
+        <p>I built <Link href="/projects/context-portal">Context-Portal</Link> to keep track of unfinished coding tasks and <Link href="/projects/unchartedos">UnchartedOS</Link> to share audio across Macs. For <Link href="/projects/peersupport">PeerSupport</Link>, I connected mentor bookings to payments and video sessions.</p>
       </div>
       <Library html={about} />
       <Education />

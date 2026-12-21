@@ -1,3 +1,4 @@
+import CaseExample from '@/components/CaseExamples'
 import StructuredData from '@/components/StructuredData'
 import { cases } from '@/library/cases.mjs'
 import { label, absolute } from '@/library/catalog.mjs'
@@ -36,6 +37,7 @@ export default function ProjectPage({ params }: Props) {
   if (!project) notFound()
   const { slug, title, sourceCode, liveDemo } = project
   const study = cases[slug as keyof typeof cases]
+  const next = projects[projects.indexOf(project) + 1]
   const isMac = slug === 'unchartedos'
   const festival = slug === 'neutron-2025'
 
@@ -58,6 +60,7 @@ export default function ProjectPage({ params }: Props) {
         {festival && <a href="https://neutron2-0-retro.vercel.app/">Retro design ↗</a>}
         {slug === 'dcode' && <a href={dcode + '/pull/17'}>My data model changes ↗</a>}
       </div>
+      <CaseExample slug={slug} />
       {slug === 'love-leetcode' ? <PracticeExample /> : project.image && project.imageAlt && (
         <figure>
           <Image src={project.image} alt={project.imageAlt} width={1024}
@@ -90,6 +93,9 @@ export default function ProjectPage({ params }: Props) {
         {study.related.map(key => <Link key={key} href={absolute(key).slice(SITE_URL.length)}>{label(key)} →</Link>)}
         {slug === 'neutron-2025' && <Link href="/before-after">Compare both designs →</Link>}
       </div></section>
+      {next && <Link className="next-study" href={'/projects/' + next.slug}>
+        <span>Next project</span><strong>{next.title} →</strong>
+      </Link>}
     </article>
   </PageShell>
 }

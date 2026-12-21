@@ -1,5 +1,56 @@
 // Public portfolio copy. Each section pairs a reader's question with an engineering decision.
 export const cases = {
+  'context-portal': {
+    title: 'Context-Portal — Resume a Codex task from a checkpoint',
+    description: 'How Kevish Sewliya built a local Python helper that saves Codex task requirements, verification results and next actions across sessions.',
+    role: 'Independent developer',
+    sections: [
+      ['Where did I stop?', 'A Git diff can show me a change to a form. It can’t tell me that I tested it on desktop, still need to check it on a phone and promised to leave the API alone. That missing information is what I wanted to carry into the next session.'],
+      ['What goes into a checkpoint?', 'I keep a checklist with stable requirement IDs, the files I touched, checks I ran and one next action. A new session reads the saved task and compares it with the branch, diff and tests before continuing. Anything I left unsaved has to be reconstructed.'],
+      ['Two sessions edit the same task', 'Each save names the revision it started from. If another session has already saved a newer revision, the helper rejects the stale write. I can read both sets of changes, merge the remaining work and retry.'],
+      ['Where does the data live?', 'Checkpoints are plain text under the local Codex home, keyed by project path. Moving a checkout can change the lookup key. I keep secrets and transcripts out of the notes and use the same project location to resume.']
+    ], related: ['OpenSource','unchartedos','proof']
+  },
+  moneyiq: {
+    title: 'MoneyIQ — Offline bill splitting and freelance payments',
+    description: 'Kevish Sewliya’s SwiftUI app keeps shared expenses, settlements, freelance quotes and reimbursements on an iPhone or iPad using SwiftData.',
+    role: 'Independent developer',
+    sections: [
+      ['Who paid for dinner?', 'If one friend covers dinner for four, the payer has already covered their own share. I wanted the other three balances to be visible without everyone having to sign up. Split opens first, with equal splits and editable individual entries.'],
+      ['An installment is only part of the story', 'In Projects, a client can pay a quote in several installments. A train ticket I bought for that project might also need reimbursement. I track that cost separately so I can mark it recovered without changing the original quote.'],
+      ['Keeping the original currency', 'I kept existing records in the SwiftData store when I removed the account requirement. New installations start with the device currency. A saved project keeps its own currency so a change in device settings won’t relabel an old quote.']
+    ], related: ['fitout','hangover-trails']
+  },
+  'computer-networks': {
+    title: 'computer-networks — DNS failover across three Macs',
+    description: 'A university networking lab by Kevish Sewliya and teammates comparing DNS replies, cached addresses and HTTPS responses during a server change.',
+    role: 'University networking team member',
+    sections: [
+      ['Two ways to see a switch', 'We pointed a private name at a standby server and watched two things. A fresh DNS query told us which address the resolver returned. An HTTPS request told us which server actually answered the client.'],
+      ['Why did the old page still load?', 'Our resolvers advertised a 30-second time to live. In one run, a fresh query showed the standby address at 00:03:36. The first normal macOS HTTPS request showing standby came at 00:04:09. The 33-second gap is an observation from that run, not a fixed switchover time.'],
+      ['What a backup resolver covers', 'A second resolver can answer when the first one stops responding. The client still needs a working nginx server and an available backend. We checked the layers separately so a working lookup wouldn’t hide an application outage.']
+    ], related: ['unchartedos','mips-memory']
+  },
+  fitout: {
+    title: 'FitOut — On-device fitness profiles in SwiftUI',
+    description: 'Kevish Sewliya’s iPhone fitness app uses SwiftData to preserve onboarding drafts, validate a goal and keep optional device integrations separate.',
+    role: 'Independent developer · In development',
+    sections: [
+      ['Closing the app halfway through', 'A person can enter their height, put the phone down and come back later. I save the draft after each change. Completing the profile is a separate step that validates the selected goal and saves before advancing.'],
+      ['One height, two displays', 'I keep a single numeric measurement in the profile and convert it for display. If I round a value in feet and inches and save it over the original on every unit switch, the measurement can drift.'],
+      ['When an integration is unavailable', 'The profile and manual flow work without granting HealthKit access. I tested navigation and onboarding in the simulator with optional providers unavailable. That leaves device-specific behavior to verify on hardware.']
+    ], related: ['moneyiq','health-up']
+  },
+  'carpet-studio': {
+    title: 'Carpet Studio — A movable rug for the Mac desktop',
+    description: 'How Kevish Sewliya used AppKit, a curved mesh and spring motion to cover Finder icons with a rug that lifts at the corner.',
+    role: 'Independent developer · macOS preview',
+    sections: [
+      ['Where did my files go?', 'I wanted a clear desktop for a few minutes without moving a single document. The rug sits over the icons. Move it aside and the files are still in the same positions.'],
+      ['Three gestures on one surface', 'The middle of the rug moves it. The lower-right corner changes its size. Pulling the upper-right corner inward reveals the desktop. Space or Return can hold the corner open while the rug has focus.'],
+      ['Giving the edge some weight', 'A curved mesh bends the weave as the corner lifts. The backing and fringe follow the fold, and spring motion settles the fabric back into place when I let go.']
+    ], related: ['unchartedos','herocount']
+  },
   unchartedos: {
     title: 'UnchartedOS — Sync Audio Across Macs',
     description: 'Kevish Sewliya’s native Mac app brings playback controls and timed lyrics to the lock screen and shares system audio with nearby Macs.',
@@ -67,7 +118,7 @@ export const cases = {
     ], related: ['OCR','Experience']
   },
   herocount: {
-    title: 'HeroCount SVG visitor counter',
+    title: 'marvel-counter — HeroCount SVG visitor counter',
     description: 'How Kevish Sewliya built a serverless SVG counter for GitHub profiles with Redis, animated digits, rate limits and a read-only preview.',
     role: 'Independent developer',
     sections: [

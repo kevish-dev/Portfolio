@@ -10,7 +10,7 @@ export default function Hero() {
         <h1>Kevish Sewliya</h1>
         <p className="role">Software Engineer</p>
         <LocalTime />
-        <p className="bio">I build backend systems and native macOS apps. My app <Link href="/projects/unchartedos">UnchartedOS</Link> keeps audio in sync across Macs. Over 200 people have registered on my coding practice platform, <Link href="/projects/love-leetcode">Love LeetCode</Link>.</p>
+        <p className="bio">I build developer tools, native apps and backend systems. I made <Link href="/projects/context-portal">Context-Portal</Link> to resume interrupted Codex tasks and <Link href="/projects/unchartedos">UnchartedOS</Link> to play music in sync across Macs.</p>
         <div className="actions">
           <Link className="solid" href="#work">View projects <ArrowDown size={16} /></Link>
           <Link className="quiet" href="/resume">Résumé <ArrowUpRight size={16} /></Link>

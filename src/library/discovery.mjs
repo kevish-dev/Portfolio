@@ -80,7 +80,7 @@ function markdown(key,html){
   else if(key==='Experience'||key==='Resume'){
     parts.push(jobs([...work,...community,...education]))
     if(key==='Resume')parts.push(group('Selected projects',ids.slice(0,3)),textSections(html.match(/<section id="skills"[\s\S]*?<\/section>/)[0],absolute(key)),contacts)
-  }else if(key==='Home')parts.push(contacts,group('Background',profileKeys.slice(1)),group('Selected work',ids.slice(0,4)),group('Engineering notes',Object.keys(posts)))
+  }else if(key==='Home')parts.push(contacts,group('Background',profileKeys.slice(1)),group('Selected work',ids.slice(0,3)),group('Engineering notes',Object.keys(posts)))
   if(p.related)parts.push(group('Related reading',p.related))
   return parts.join('\n\n')+'\n'
 }

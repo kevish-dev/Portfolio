@@ -29,4 +29,4 @@ export const sameAs = [
 ]
 
 export const SITE_DESCRIPTION =
-  'Kevish Sewliya builds backend systems, macOS apps and developer tools. Explore UnchartedOS, Love LeetCode and DCODE, or view his résumé.'
+  'Kevish Sewliya builds backend systems, macOS apps and developer tools. Explore Context-Portal, UnchartedOS and PeerSupport, or view his résumé.'
