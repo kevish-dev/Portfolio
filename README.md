@@ -2,81 +2,26 @@
 
 A modern portfolio website built with Next.js 14, TypeScript, and Tailwind CSS.
 
-## Features
+## Local development
 
-- ⚡ Built with Next.js 14 App Router
-- 🎨 Styled with Tailwind CSS
-- 📱 Fully responsive design
-- 🌙 Modern hero section with GitHub contributions graph
-- 💼 Experience, Skills, Projects, and Education sections
-- 🔗 Social media links with interactive hover effects
+Use Node.js 22.9 or later and npm. Run `npm ci` and `npm run dev`, then open [the site](http://localhost:3000). For the production preview run `npm run build` followed by `npm start`.
 
-## Getting Started
+## Public content and search
 
-### Prerequisites
+The public directory lives at `/sitemap`. Edit the public records in `src/library` and the featured project details in `src/data/projects.ts`. The catalog controls paths, article relationships and indexing. Mark utilities without substantial static content as `noindex`. Only publish text intended for public distribution.
 
-- Node.js 18.17 or later
-- npm or yarn
+- `npm run generate` builds the search index, generated page fragments, Markdown, RSS, JSON Feed, vCard and public MCP resources. It runs automatically before development and production builds. Rerun it after editing the catalog during development.
+- `npm test` verifies discovery, local search, the five read-only MCP resources and isolated guestbook moderation.
+- `node scripts/check-pages.mjs http://127.0.0.1:3000` checks a running production build for reachable pages, unique titles and descriptions, headings, canonical URLs, structured data, images and sitemap membership.
+- GET `/mcp` opens the interactive guide. POST `/mcp` accepts JSON-RPC requests. The public `/llms.txt` and `/llms-full.txt` downloads are optional reading formats. The HTML pages are canonical.
 
-### Installation
+For ownership verification, set the content values of the verification tags in `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` before building. After deployment verify the properties, submit `https://kevish.dev/sitemap.xml` to Google Search Console and Bing Webmaster Tools, and check a project and an article with URL inspection. If the hosting layer handles the www domain first, configure a permanent redirect there.
 
-1. Navigate to the project directory:
-   ```bash
-   cd nextjs-portfolio
-   ```
+## Optional services
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Copy your assets from the parent `Assests` folder to `public/`:
-   ```bash
-   cp -r ../Assests/* public/
-   ```
-
-4. Run the development server:
-   ```bash
-   npm run dev
-   ```
-
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## Project Structure
-
-```
-nextjs-portfolio/
-├── public/               # Static assets (images, favicon, resume)
-├── src/
-│   ├── app/
-│   │   ├── globals.css   # Global styles
-│   │   ├── layout.tsx    # Root layout
-│   │   └── page.tsx      # Home page
-│   └── components/
-│       ├── Header.tsx
-│       ├── Hero.tsx
-│       ├── GitHubContributions.tsx
-│       ├── Experience.tsx
-│       ├── Skills.tsx
-│       ├── Work.tsx
-│       ├── Education.tsx
-│       └── Footer.tsx
-├── package.json
-├── tailwind.config.ts
-├── tsconfig.json
-└── next.config.js
-```
-
-## Build for Production
-
-```bash
-npm run build
-npm start
-```
-
-## Deploy
-
-This project can be easily deployed on [Vercel](https://vercel.com/), [Netlify](https://netlify.com/), or any other hosting platform that supports Next.js.
+- The local guestbook stores pending entries in the ignored `.portfolio-data` directory. For Vercel, configure a dedicated PostgreSQL connection in `GUESTBOOK_DATABASE_URL`. Run `npm run db:setup` with that connection in `.env.local` to create or verify the separate guestbook schema. Run `npm run guestbook -- list`, then `npm run guestbook -- approve ID` or `npm run guestbook -- reject ID` to moderate. Only approved notes appear publicly. Without storage on Vercel, visitors are directed to contact instead.
+- To enable public listening activity, configure the Spotify app with callback `http://127.0.0.1:8888/callback`. Put the client ID and secret in `.env.local`, run `node scripts/spotify-auth.mjs` to authorize and save a refresh token, then set the three credentials and `SPOTIFY_PUBLIC=true` on the server.
+- `HEROCOUNT_ID` enables persistent homepage load counts without adding a public counter to the portfolio. This is independent of Supabase totals in the admin dashboard. Local development can use the ignored `.views` file.
 
 ## License
 
@@ -98,7 +43,11 @@ Routes:
 - `/contact`: public contact form (honeypot, timing check and 5 messages per hour per visitor).
 - `/admin`: password-protected dashboard (analytics), `/admin/messages` (inbox), `/admin/resume` (upload a new PDF; `/resume` updates immediately).
 - `/api/track`: records an anonymous page view (no cookies, no stored IPs; bots and the signed-in admin are skipped).
-- `/api/views`: public total visit count shown in the footer.
+- `/api/views`: legacy visit total endpoint. Public pages omit the counter.
+
+The bundled résumé has a revision timestamp in `src/lib/resume.mjs`. Replace both bundled PDFs together and update this timestamp when publishing a new version. Newer uploads take priority. A PDF upload does not update the public HTML or structured records.
+
+Vercel Analytics records case-study opens, release and repository clicks, résumé download clicks and confirmed message deliveries. The contact event carries no personal fields. Check event availability on the hosting plan and compare 28-day periods after release.
 
 Without the environment variables the site still builds and runs: the contact form shows an email fallback,
-the visit counter is hidden and `/resume` serves `public/Kevish_Resume.pdf`.
+the private dashboard is unavailable and `/resume` serves `public/Kevish_Resume.pdf`.

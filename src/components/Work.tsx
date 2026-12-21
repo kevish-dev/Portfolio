@@ -1,7 +1,11 @@
+import Filters from './Filters'
+import { projects as catalog } from '@/library/content.mjs'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { projects, type Project } from '@/data/projects'
 import ListenPreview from './ListenPreview'
+
+const category = (slug: string) => catalog.find(p => p.slug === slug)?.type
 
 function ProjectArt({ slug }: { slug: string }) {
   if (slug === 'unchartedos') return <ListenPreview />
@@ -23,19 +27,19 @@ function ProjectArt({ slug }: { slug: string }) {
   }
   return (
     <div className="art code" aria-hidden="true">
-      <div><span>function</span> solve(input) {'{'}<br />&nbsp;&nbsp;<span>return</span> input.sort()<br />{'}'}<i /></div>
+      <div><span>function</span> isNonnegative(n) {'{'}<br />&nbsp;&nbsp;<span>return</span> n &gt;= 0<br />{'}'}<i /><br /><small>✓ 3/3 tests passed · Solved</small></div>
     </div>
   )
 }
 
 function Featured({ project }: { project: Project }) {
   return (
-    <article className="featured">
-      <ProjectArt slug={project.slug} />
+    <article className="featured" data-kind={category(project.slug)}>
       <Link href={`/projects/${project.slug}`}>
         <h3>{project.title} <ArrowUpRight size={18} /></h3>
         <p>{project.summary}</p>
       </Link>
+      <ProjectArt slug={project.slug} />
     </article>
   )
 }
@@ -44,20 +48,21 @@ export default function Work({ archive = false }: { archive?: boolean }) {
   const featured = projects.slice(0, 3)
   return (
     <section id="work">
-      {archive ? <h1>Projects</h1> : (
+      {archive ? <><h1>Projects</h1><p className="about-bio max-w-2xl">From keeping nearby Macs in sync to tracking GitHub contributions, these are the engineering decisions behind my independent projects, client work and team contributions.</p></> : (
         <div className="section-head">
           <h2>Selected work</h2>
           <Link href="/projects">All projects <ArrowRight size={16} /></Link>
         </div>
       )}
-      <div className="work-grid">
+      {archive && <Filters target="work" options={Array.from(new Set(catalog.map(p => p.type)))} />}
+      <div className="work-grid" data-collection>
         {featured.map(project => <Featured key={project.slug} project={project} />)}
       </div>
       {archive && (
-        <div className="rows">
+        <div className="rows" data-collection>
           <h2>More projects</h2>
           {projects.slice(featured.length).map(project => (
-            <Link className="row" key={project.slug} href={`/projects/${project.slug}`}>
+            <Link className="row" data-kind={category(project.slug)} key={project.slug} href={`/projects/${project.slug}`}>
               <h3>{project.title} <ArrowUpRight size={16} /></h3>
               <p>{project.summary}</p>
             </Link>

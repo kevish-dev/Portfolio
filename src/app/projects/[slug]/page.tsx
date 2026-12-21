@@ -1,139 +1,95 @@
+import StructuredData from '@/components/StructuredData'
+import { cases } from '@/library/cases.mjs'
+import { label, absolute } from '@/library/catalog.mjs'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import ListenPreview from '@/components/ListenPreview'
+import { ArrowUpRight } from 'lucide-react'
+import { PracticeExample, SyncTimeline, WorkoutExample } from '@/components/ProjectDemos'
 import PageShell from '@/components/PageShell'
 import { projects, getProject } from '@/data/projects'
 import { SITE_URL, SITE_NAME } from '@/data/site'
 import { pageMetadata } from '@/lib/seo'
 
 export const dynamicParams = false
-
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }))
+  return projects.map(({ slug }) => ({ slug }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
+type Props = { params: { slug: string } }
+
+export function generateMetadata({ params }: Props) {
   const project = getProject(params.slug)
   if (!project) return {}
+  const study = cases[project.slug as keyof typeof cases]
   return pageMetadata({
-    title: `${project.title} case study`,
-    description: `${project.title}: ${project.summary} A case study by ${SITE_NAME}.`,
-    path: `/projects/${project.slug}`,
-    type: 'article',
+    title: study.title, description: study.description,
+    path: '/projects/' + project.slug, type: 'article', card: project.slug,
   })
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="mt-8">
-      <h2 className="text-2xl font-bold mb-3">{title}</h2>
-      {children}
-    </section>
-  )
-}
+const mac = 'https://github.com/kevish-dev/UnchartedOS'
+const dcode = 'https://github.com/DCODE-HQ/DCODE-platform'
 
-function List({ items }: { items: string[] }) {
-  return (
-    <ul className="list-disc pl-5 text-gray-700 flex flex-col gap-1">
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  )
-}
-
-export default function ProjectPage({ params }: { params: { slug: string } }) {
+export default function ProjectPage({ params }: Props) {
   const project = getProject(params.slug)
   if (!project) notFound()
+  const { slug, title, sourceCode, liveDemo } = project
+  const study = cases[slug as keyof typeof cases]
+  const isMac = slug === 'unchartedos'
+  const festival = slug === 'neutron-2025'
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    name: project.title,
-    description: project.description,
-    url: `${SITE_URL}/projects/${project.slug}`,
-    author: { '@type': 'Person', name: SITE_NAME, url: SITE_URL },
-    sameAs: [project.liveDemo, project.sourceCode].filter(Boolean),
-  }
-
-  return (
-    <PageShell>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-      />
-      <article>
-        <h1 className="text-4xl font-black mb-2">{project.title}</h1>
-        <p className="text-gray-600 mb-6">A case study by {SITE_NAME}</p>
-        {project.slug === 'unchartedos' && <ListenPreview />}
-        {project.image && project.imageAlt && (
-          <Image
-            src={project.image}
-            alt={project.imageAlt}
-            width={900}
-            height={600}
-            priority
-            sizes="(min-width: 768px) 680px, 90vw"
-            className="w-full h-auto rounded-xl"
-          />
-        )}
-        <p className="mt-6 text-gray-700 leading-relaxed">{project.description}</p>
-
-        {project.problem && (
-          <Section title="Problem">
-            <p className="text-gray-700">{project.problem}</p>
-          </Section>
-        )}
-        <Section title="My role">
-          <p className="text-gray-700">{project.role}</p>
-        </Section>
-        <Section title="What I built">
-          <List items={project.built} />
-        </Section>
-        <Section title="Stack">
-          <p className="text-gray-700">{project.technologies.join(', ')}</p>
-        </Section>
-        {project.facts && project.facts.length > 0 && (
-          <Section title="Facts">
-            <List items={project.facts} />
-          </Section>
-        )}
-        {project.outcome && project.outcome.length > 0 && (
-          <Section title="Outcome">
-            <List items={project.outcome} />
-          </Section>
-        )}
-        {project.decisions && (
-          <Section title="Key decisions and trade-offs">
-            <List items={project.decisions} />
-          </Section>
-        )}
-
-        <Section title="Links">
-          <ul className="list-disc pl-5 flex flex-col gap-1">
-            {project.liveDemo && (
-              <li>
-                <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-                  Open {project.title} (live site)
-                </a>
-              </li>
-            )}
-            {project.sourceCode && (
-              <li>
-                <a href={project.sourceCode} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-                  {project.title} source code on GitHub
-                </a>
-              </li>
-            )}
-            <li>
-              <Link href="/projects" className="text-blue-700 underline">
-                All projects
-              </Link>
-            </li>
-          </ul>
-        </Section>
-      </article>
-    </PageShell>
-  )
+  return <PageShell>
+    <StructuredData page={slug} />
+    <article className="case-study">
+      <Link href="/projects" className="back-link">← Projects</Link>
+      <h1>{title}</h1>
+      <p className="byline"><Link href="/about">{SITE_NAME}</Link> · {study.role}</p>
+      <p className="case-lead">{project.description}</p>
+      {isMac && <p className="caption">Release 1.2.0 requires Apple silicon and macOS 26.5 or later. Hosting needs system audio recording permission. Both Macs need local network access.</p>}
+      {slug === 'love-leetcode' && <p><strong>200+ registrations by December 2026.</strong> The hosted problem list was unavailable when I checked. Try the local exercise below.</p>}
+      {slug === 'health-up' && <p>The public landing page uses sample figures, including the 2M+ user count. Workouts and personal progress require sign-in.</p>}
+      <div className="resources case-links">
+        {isMac && <a className="solid" data-action="release" href={mac + '/releases/latest'}>Get UnchartedOS <ArrowUpRight size={16}/></a>}
+        {liveDemo && <a className="solid" href={liveDemo}>{festival ? 'Windows 95 design' : slug === 'health-up' ? 'View landing page' : 'Visit ' + title} <ArrowUpRight size={16}/></a>}
+        {sourceCode && <a href={sourceCode} data-action="repository">Source on GitHub ↗</a>}
+        {slug === 'love-leetcode' && <a href="https://github.com/kevish-dev/love-leetcode-backend" data-action="repository">Backend ↗</a>}
+        {isMac && <a href="#sync">See how sync works ↓</a>}
+        {festival && <a href="https://neutron2-0-retro.vercel.app/">Retro design ↗</a>}
+        {slug === 'dcode' && <a href={dcode + '/pull/17'}>My data model changes ↗</a>}
+      </div>
+      {slug === 'love-leetcode' ? <PracticeExample /> : project.image && project.imageAlt && (
+        <figure>
+          <Image src={project.image} alt={project.imageAlt} width={1024}
+            height={isMac ? 665 : slug === 'dcode' ? 560 : slug === 'health-up' ? 578 : 576}
+            priority sizes="(max-width: 800px) 90vw, 740px" />
+          <figcaption>{festival ? 'Neutron 2.0 · Windows 95 design with desktop-style navigation.' : project.imageAlt}</figcaption>
+        </figure>
+      )}
+      {isMac && <>
+        <figure>
+          <Image src="/images/unchartedos-lyrics.png" width={3024} height={1964} alt="UnchartedOS expanded lyrics beside the music controls" sizes="(max-width: 800px) 90vw, 740px" />
+          <figcaption>Synced lyrics follow the track position. Selecting a timed line seeks in the original app.</figcaption>
+        </figure>
+        <SyncTimeline />
+        <div className="resources">
+          <Link href="/blog/listen-together">Why the host waits →</Link>
+          <a href={mac + '#sync-and-troubleshooting'}>Setup and troubleshooting ↗</a>
+          <a href={mac + '/blob/v1.2.0/UnchartedOS/ListeningSession/ListeningAudio.swift#L252-L255'}>Scheduling code ↗</a>
+        </div>
+      </>}
+      {slug === 'health-up' && <WorkoutExample />}
+      {festival && <figure>
+        <Image src="/images/university-fest.webp" width={1024} height={577} alt="Retro Neutron 2.0 site with countdown and registration" sizes="(max-width: 800px) 90vw, 740px" />
+        <figcaption>The retro version puts the countdown and registration first. Both designs cover the same festival.</figcaption>
+      </figure>}
+      {project.problem && <section><h2>The problem</h2><p>{project.problem}</p></section>}
+      {study.sections.map(([heading, body]) => <section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}
+      <section><h2>Tools I used</h2><p>{project.technologies.join(' · ')}</p></section>
+      <section><h2>Related reading</h2><div className="resources">
+        {study.related.map(key => <Link key={key} href={absolute(key).slice(SITE_URL.length)}>{label(key)} →</Link>)}
+        {slug === 'neutron-2025' && <Link href="/before-after">Compare both designs →</Link>}
+      </div></section>
+    </article>
+  </PageShell>
 }

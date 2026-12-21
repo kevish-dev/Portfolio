@@ -1,0 +1,112 @@
+// Public portfolio copy. Each section pairs a reader's question with an engineering decision.
+export const cases = {
+  unchartedos: {
+    title: 'UnchartedOS — Sync Audio Across Macs',
+    description: 'Kevish Sewliya’s native Mac app brings playback controls and timed lyrics to the lock screen and shares system audio with nearby Macs.',
+    role: 'Independent developer',
+    alt: 'UnchartedOS showing album artwork and playback controls across the Mac lock screen',
+    sections: [
+      ['What happens when the Mac locks?', 'The music keeps playing in its original app. I wanted to see the track, change it and follow the lyrics without unlocking my Mac. The player reads Now Playing information and sends commands back to the source. That lets it follow a change from a music app to a browser tab.'],
+      ['Getting a window onto the lock screen', 'I used SwiftUI and AppKit for the interface, MediaRemote for playback information and SkyLight for window placement. Those last two are private macOS frameworks. A system update can change their behavior, so I keep the parts that talk to them separate from the lyrics and artwork views.'],
+      ['What keeps the lyrics in time?', 'The player matches the playback position to timestamps from LRCLIB. Tracks with word timings can highlight one word at a time. When a track only has line timings, the interface follows the current line. Selecting a timed line seeks in the source app.'],
+      ['How does UnchartedOS keep Macs in sync?', 'The host sends timestamped audio and schedules a local copy. Each Mac subtracts its reported output latency from the target time. The schedule adds at least 500 ms of buffering so guests have time to receive the audio. That delay tells us how long the host waits, not the measured difference between two speakers.']
+    ], related: ['Article','herocount']
+  },
+  dcode: {
+    title: 'DCODE — GitHub Contribution Tracking',
+    description: 'How Kevish Sewliya co-built DCODE at DevClub and used MongoDB aggregation, indexes and batch writes to track GitHub pull requests.',
+    role: 'Co-developer at DevClub',
+    alt: 'DCODE dashboard with contribution history, developer streaks and recent activity',
+    sections: [
+      ['What does DCODE track?', 'A student can discover a repository, open a pull request on GitHub and follow that work on a DCODE profile. My teammate and I built the platform for DevClub so that students could keep contributing between organized open source programs.'],
+      ['From a GitHub event to a profile', 'I worked on the backend setup, data models and contribution processing. GitHub gives us activity on repositories and pull requests. The dashboard needs a different view of the same work, grouped by contributor and time period.'],
+      ['Why batch the database writes?', 'One pull request can change several times before it merges. Updating every summary for every change repeats work. I used indexed queries to find the relevant records, aggregation to group activity and batch writes to update the resulting summaries. Scheduled processing lets the heavier work run separately from a profile visit.'],
+      ['Why can the leaderboard lag behind a pull request?', 'A pull request opened between batches appears in the next refresh. For someone checking whether a specific pull request merged, the original pull request is the best place to look. The dashboard is useful for seeing a longer pattern across repositories.']
+    ], related: ['Batch','OpenSource','love-leetcode']
+  },
+  'love-leetcode': {
+    title: 'Love LeetCode — Coding Practice Platform',
+    description: 'Kevish Sewliya built Love LeetCode to connect curated DSA problems, a browser editor, Judge0 execution and personal progress tracking.',
+    role: 'Full-stack developer',
+    alt: 'Love LeetCode homepage with a link to begin a data structures and algorithms learning path',
+    sections: [
+      ['Where should I start practicing?', 'A blank editor and a long list of problems leave the learner with two jobs. They have to choose a problem and solve it. I organized problems by pattern, difficulty and frequency, with four levels for people who prefer a guided path.'],
+      ['Which version is this?', 'The earlier React client is in love-leetcode-frontend. The Next.js client is in love-leetcode-platform. The separate Express backend uses Prisma. This case study describes the Next.js and PostgreSQL version.'],
+      ['Running a submission', 'I used Monaco Editor for writing and editing code in the browser. I connected the submission flow to Judge0 for execution against test cases. Keeping those responsibilities separate means a learner can edit code in the same view where they read the problem and inspect the result.'],
+      ['Returning to a hard problem', 'Progress and playlists answer different questions. The dashboard shows what someone has completed. A playlist lets them mark a solved problem for another attempt, for example when they understood a solution only after reading a hint. I used PostgreSQL and Prisma for the application data.']
+    ], related: ['dcode','OpenSource']
+  },
+  'hangover-trails': {
+    title: 'Hangover Trails booking platform',
+    description: 'A client project by Kevish Sewliya connecting trip listings, bookings, traveler records, Razorpay payments and a travel operations dashboard.',
+    role: 'Freelance software engineer',
+    sections: [
+      ['What happens after checkout?', 'For the traveler, a successful booking is the end of checkout. For the agency, it starts a list of tasks. Staff still need the itinerary, the people on the trip and a record of what was paid. I built both the customer booking flow and the CRM used by the travel team.'],
+      ['One booking, several travelers', 'Imagine one person booking a trip for three friends. Counting checkout records would give the wrong headcount. I kept bookings, individual traveler details and payment records distinct so staff could answer each question from the relevant record.'],
+      ['Operating the platform', 'I used React for the customer and admin screens, Node.js and Express for the API, and PostgreSQL through Prisma for storage. I integrated Razorpay and set up monitoring and logs. When a payment needs investigation, endpoint availability alone can’t tell the team what happened to that booking.']
+    ], related: ['peersupport','Experience']
+  },
+  peersupport: {
+    title: 'PeerSupport mentorship marketplace',
+    description: 'How Kevish Sewliya connected mentor profiles, scheduling, payments, refunds and video sessions for students preparing for the CAT exam.',
+    role: 'Freelance software engineer',
+    sections: [
+      ['What does a student book?', 'A student preparing for the CAT exam chooses a mentor and an available time. The mentor needs to publish availability and see upcoming sessions. I built the marketplace around the appointment that those two views share.'],
+      ['Connecting a payment to a conversation', 'I used PostgreSQL and Prisma for the booking data and integrated Razorpay for payments and refunds. A payment record answers whether money moved. The appointment answers who should meet and when. Keeping both visible makes a cancellation much easier to interpret.'],
+      ['When the call starts', 'The dashboard is the point of return for both people. I used Socket.IO for real-time communication and Agora for the video session. Those live interactions have a different lifetime from the booking record, which people still need after the call ends.']
+    ], related: ['hangover-trails','Contact']
+  },
+  gdmi: {
+    title: 'GDMI jewellery calculator',
+    description: 'Kevish Sewliya’s client work on a jewellery pricing tool that combines AI-assisted tag reading, manual input, rates and valuation history.',
+    role: 'Freelance software engineer',
+    sections: [
+      ['Where does AI help?', 'Reading a small jewellery tag and typing the same fields into a calculator is repetitive. I added a scanning path that suggests values from the tag. Staff can review those values, fix a mistaken reading or enter the details manually.'],
+      ['Why keep manual entry?', 'A blurred digit can change the calculation even when the rest of the tag reads correctly. Having both paths makes it possible to continue with a damaged tag. The calculation uses the reviewed fields and rates, so the person using the tool can see what went into the result.'],
+      ['Looking up a previous calculation', 'The React and TypeScript interface includes a history view, backed by Firestore. That gives staff a way to revisit a valuation without having to scan the physical tag again. I also built administrative controls and analytics.']
+    ], related: ['OCR','Experience']
+  },
+  herocount: {
+    title: 'HeroCount SVG visitor counter',
+    description: 'How Kevish Sewliya built a serverless SVG counter for GitHub profiles with Redis, animated digits, rate limits and a read-only preview.',
+    role: 'Independent developer',
+    sections: [
+      ['Why return an image?', 'A GitHub profile README can display an image hosted elsewhere. That makes an image request a useful interface for a counter. I built a Vercel function that returns an SVG with seven animated characters, each holding one digit.'],
+      ['Where does the count live?', 'Serverless functions can handle consecutive requests on different instances. The count lives in Redis so the next request can pick up the same value. The renderer formats the number into seven positions, including leading zeroes, before drawing the signs.'],
+      ['What does a view mean?', 'The count measures eligible image loads. Proxies and caches can change how often a request reaches the server, so it cannot tell you how many unique humans saw the profile. A read-only preview lets the owner check the design without adding another view.']
+    ], related: ['Counter','OpenSource']
+  },
+  'neutron-2025': {
+    title: 'Neutron 2.0 festival website',
+    description: 'Kevish Sewliya’s work on the 2025 Neutron festival website for Newton School of Technology and Rishihood University, from schedules to registration.',
+    role: 'Developer on the university festival team',
+    alt: 'Neutron 2.0 festival homepage with a desktop-inspired event navigation interface',
+    sections: [
+      ['How do you navigate a festival?', 'Someone arriving from a workshop announcement already knows what they want. A first-time visitor may want to compare the competitions. Our team had to make both journeys work while giving the second edition of Neutron its own visual identity.'],
+      ['Two approaches to the same information', 'The retro version puts the festival and countdown first. The desktop-inspired version uses familiar windows and icons to explore the program. In both designs, the useful unit is an event, with a description, a place on the schedule and a way to register.'],
+      ['My contribution', 'I worked with the organizers on the interactive frontend and event APIs. The React and Tailwind CSS implementation brought workshops, competition listings, registration and partner information together for the festival.']
+    ], related: ['OpenSource','mips-memory']
+  },
+  'health-up': {
+    title: 'Health Up fitness dashboard',
+    description: 'A look at Kevish Sewliya’s React frontend for Health Up, including Google sign-in, workout plans, nutrition records and progress views.',
+    role: 'Frontend developer',
+    alt: 'Health Up landing page with workout equipment and navigation to the tracking dashboard',
+    sections: [
+      ['What belongs on the dashboard?', 'Opening a plan before a workout and checking progress afterward are different tasks. I split the frontend into views for workout plans, nutrition records and progress so someone could return to a specific task.'],
+      ['The boundary between sign-in and tracking', 'I built the React interface and Google sign-in flow. The public page introduces the tracker. After sign-in, the interface can show the person’s own records. The backend is maintained in a separate repository.'],
+      ['What I took into later projects', 'A plan describes what someone intends to do. A history describes what actually happened. I used a similar distinction in Love LeetCode, where a playlist and a record of completed problems serve different purposes.']
+    ], related: ['love-leetcode','Projects']
+  },
+  'mips-memory': {
+    title: 'A MIPS memory interface in Verilog',
+    description: 'How Kevish Sewliya implemented address decoding, memory-mapped I/O and byte operations for a team-built 32-bit single-cycle MIPS processor.',
+    role: 'Memory interface developer on a group project',
+    sections: [
+      ['Where should a store go?', 'Our processor uses the same store instruction for writing to memory and talking to a device. My part was the interface between the processor and those destinations. The controller decodes the address and routes the request to RAM or to an I/O register.'],
+      ['Two addresses with special meaning', 'In our design, writing to 0xFFFF0000 sends a value to the output register. Writing to 0xFFFF0004 signals a halt. A write to either of those addresses should leave ordinary data memory alone.'],
+      ['How do you test a byte load?', 'Take a byte with the value 0xFF. A signed byte load should produce 0xFFFFFFFF in a 32-bit register. An unsigned load should produce 0x000000FF. The same stored byte gives two different expected answers, so the pair makes a good test of the extension logic.'],
+      ['What else can go wrong?', 'I tested the instruction and data memories, byte stores, invalid addresses and misaligned word accesses. For a byte store, I also checked the neighboring bytes. A test that looks only at the new byte can miss an accidental overwrite of the rest of the word.']
+    ], related: ['About','unchartedos']
+  }
+}

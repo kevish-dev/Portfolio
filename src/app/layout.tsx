@@ -1,58 +1,46 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import './lab.css'
+import './library.css'
+import './audit.css'
+import InteractionAudio from '@/components/InteractionAudio'
 import ViewTracker from '@/components/ViewTracker'
 import {
   SITE_URL,
   SITE_NAME,
-  JOB_TITLE,
   SITE_DESCRIPTION,
-  sameAs,
 } from '@/data/site'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | ${JOB_TITLE}`,
+    default: 'Kevish Sewliya — Backend and macOS Software Engineer',
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
+  manifest: '/site.webmanifest',
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } : {},
+  },
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
-  },
   openGraph: {
     type: 'website',
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} | ${JOB_TITLE}`,
+    title: 'Kevish Sewliya — Backend and macOS Software Engineer',
     description: SITE_DESCRIPTION,
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${SITE_NAME} | ${JOB_TITLE}`,
+    title: 'Kevish Sewliya — Backend and macOS Software Engineer',
     description: SITE_DESCRIPTION,
     site: '@kevishdotdev',
     creator: '@kevishdotdev',
   },
-}
-
-const personJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: SITE_NAME,
-  url: SITE_URL,
-  jobTitle: JOB_TITLE,
-  email: 'mailto:prokevish07@gmail.com',
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: 'Newton School of Technology, Rishihood University',
-  },
-  sameAs,
 }
 
 export default function RootLayout({
@@ -61,16 +49,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: "try{if(!location.pathname.startsWith('/admin')&&localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}" }} /></head>
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
-          }}
-        />
         {children}
-        <ViewTracker />
+        <ViewTracker analytics={process.env.VERCEL === '1'} countHomepage={Boolean(process.env.HEROCOUNT_ID)} />
+        <InteractionAudio />
       </body>
     </html>
   )

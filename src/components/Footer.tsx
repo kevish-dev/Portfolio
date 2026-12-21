@@ -1,11 +1,22 @@
+import Preferences from './Preferences'
 import Link from 'next/link'
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import { socialUrls } from '@/data/site'
-import ViewCount from './ViewCount'
 
 export default function Footer({ home = false }: { home?: boolean }) {
   return (
     <footer className="wrap site-footer">
+      <div className="footer-links more-links">
+        <Link href="/sitemap">All pages</Link>
+        <Link href="/experience">Experience</Link>
+        <Link href="/open-source">Open source</Link>
+        <Link href="/blog">Notes</Link>
+        <Link href="/faq">FAQ</Link>
+        <Link href="/hire">Hire me</Link>
+        <Link href="/guestbook">Guestbook</Link>
+        <a href="/feed.xml">RSS</a>
+      </div>
+      <Preferences />
       <div className="footer-links">
         {home
           ? <a href="#top">Back to top <ArrowUp size={15} /></a>
@@ -19,7 +30,7 @@ export default function Footer({ home = false }: { home?: boolean }) {
       </div>
       <div className="copyright">
         <span>© {new Date().getFullYear()} Kevish Sewliya</span>
-        <ViewCount />
+        {!home && <a href="#top">Back to top ↑</a>}
       </div>
     </footer>
   )

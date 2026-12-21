@@ -4,11 +4,13 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ArrowUpRight, Command, Menu, Search, X } from 'lucide-react'
+import { SoundButton } from './InteractionAudio'
 import { projects } from '@/data/projects'
 import { socialUrls } from '@/data/site'
 
 const navigation = [
   { name: 'Work', href: '/projects' },
+  { name: 'Notes', href: '/blog' },
   { name: 'About', href: '/about' },
   { name: 'Résumé', href: '/resume' },
   { name: 'Contact', href: '/contact' },
@@ -16,8 +18,9 @@ const navigation = [
 
 const destinations = [
   { name: 'Home', href: '/' },
+  { name: 'All pages', href: '/sitemap' },
   ...navigation,
-  { name: 'Experience', href: '/#experience' },
+  { name: 'Experience', href: '/experience' },
   { name: 'Tools and skills', href: '/#skills' },
   { name: 'Education and community', href: '/#education' },
   ...projects.map(project => ({ name: project.title, href: '/projects/' + project.slug })),
@@ -40,7 +43,24 @@ export default function Header() {
   const dialog = useRef<HTMLDialogElement>(null)
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState(0)
-  const matches = destinations.filter(item => item.name.toLowerCase().includes(query.trim().toLowerCase()))
+  const [pages, setPages] = useState<{ title: string; path: string; text: string }[]>([])
+  const words = query.toLowerCase().trim().split(/\s+/)
+  const contains = (text: string) => words.every(word => text.toLowerCase().includes(word))
+  const matches = destinations.filter(item => contains(item.name))
+  if (query.trim()) {
+    const hits = pages.filter(p => contains(p.title + ' ' + p.text))
+      .sort((a, b) => Number(contains(b.title)) - Number(contains(a.title)))
+    for (const hit of hits) {
+      if (!matches.some(m => m.href === hit.path)) matches.push({ name: hit.title, href: hit.path })
+    }
+  }
+
+  useEffect(() => {
+    if (!query || pages.length) return
+    const controller = new AbortController()
+    fetch('/palette.json', { signal: controller.signal }).then(r => r.json()).then(setPages).catch(() => {})
+    return () => controller.abort()
+  }, [query, pages.length])
 
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
@@ -64,6 +84,7 @@ export default function Header() {
             {name}{href === '/contact' && <ArrowUpRight size={15} />}
           </Link>
         ))}
+        <SoundButton compact />
         <button type="button" id="quick-links" aria-label="Open quick links" aria-haspopup="dialog"
           onClick={() => dialog.current?.showModal()}>
           <Command size={14} /><span>K</span><Menu size={22} />
@@ -92,7 +113,7 @@ export default function Header() {
           </div>
           <div className="destinations">
             {matches.map((item, index) => (
-              <Link key={item.href} href={item.href} data-selected={selected === index || undefined}
+              <Link prefetch={false} key={item.href} href={item.href} data-selected={selected === index || undefined}
                 onClick={() => dialog.current?.close()} onPointerMove={() => setSelected(index)}>
                 {item.name}<ArrowUpRight size={16} />
               </Link>

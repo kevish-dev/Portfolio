@@ -1,3 +1,6 @@
+import { feeds, publicRobots } from '@/lib/seo'
+import { posts } from '@/library/catalog.mjs'
+import StructuredData from '@/components/StructuredData'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import Experience from '@/components/Experience'
@@ -5,17 +8,16 @@ import Skills from '@/components/Skills'
 import Work from '@/components/Work'
 import Education from '@/components/Education'
 import Footer from '@/components/Footer'
-import { Analytics } from '@vercel/analytics/next'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = { alternates: { canonical: '/' } }
+export const metadata: Metadata = { robots: publicRobots, alternates: { canonical: '/', types: { ...feeds, 'text/markdown': '/index.md' } } }
 
 export default function Home() {
   return (
     <>
-      <Analytics />
+      <StructuredData page="Home" />
       <Header />
       <main className="wrap">
         <Hero />
@@ -23,6 +25,19 @@ export default function Home() {
         <Experience />
         <Skills />
         <Education />
+        <section className="rows">
+          <div className="section-head"><h2>Engineering notes</h2><Link href="/blog">All notes ↗</Link></div>
+          {Object.values(posts).slice(0, 2).map(post => (
+            <Link className="row" href={'/' + post.path.slice(0,-1)} key={post.path}>
+              <h3>{post.title}</h3><p>{post.description}</p>
+            </Link>
+          ))}
+          <div className="resources">
+            <Link href="/sync">Try audio sync</Link><Link href="/architecture">Explore architecture</Link>
+            <Link href="/ask">Ask about my work</Link><Link href="/terminal">Terminal</Link>
+            <Link href="/sitemap">All pages ↗</Link>
+          </div>
+        </section>
         <section className="contact-invite" aria-labelledby="invite-title">
           <div>
             <h2 id="invite-title">Let’s talk.</h2>

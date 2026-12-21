@@ -1,0 +1,108 @@
+/* Directory and shared engineering tools */
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px}
+.feature-grid a{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.feature-grid a:after{content:"↗";font:16px var(--mono);color:var(--muted)}
+.feature-grid a:hover,.feature-grid a:hover:after,.lab summary:hover{color:var(--accent)}
+.directory-group{padding:18px var(--pad) 22px}
+.directory-group h2{margin-bottom:8px}
+.lab{max-width:100%;padding-top:18px}
+.lab>p,.lab>h2{max-width:66ch}
+.lab .next-lab{border-top:1px solid var(--rule);margin-top:32px;padding-top:16px;font-size:14px}
+.lab details{margin:15px 0}
+.lab summary,#inspector summary{cursor:pointer}
+.lab kbd{font:14px var(--mono);padding:3px 7px;border:1px solid var(--line);border-radius:5px}
+.press-photo{width:min(270px,100%);border-radius:12px;display:block}
+.tool{margin:22px 0 32px;font-size:15px;line-height:1.55;letter-spacing:-.005em}
+.tool .panel{background:var(--raised);padding:clamp(14px,3vw,25px);border:1px solid var(--line);border-radius:15px}
+.tool .panel>*+*{margin-top:20px}
+.tool h3{font:normal 25px/1.25 var(--display)}
+.tool p{margin:6px 0 12px}
+.tool p:last-child,.lab pre{margin-bottom:0}
+.tool form{margin-top:0;justify-items:start;gap:12px}
+.tool form label{width:100%}
+.tool label>span,.bar-line,.tool small,.lab pre,.tool ol,.console{font:13px/1.6 var(--mono)}
+.tool label>span,.tool small,.lab figcaption{color:var(--muted)}
+.lab figcaption{font-size:14px;margin-top:7px}
+.tool :is(input[type=range],progress){padding:0;margin:0;width:100%;height:24px;cursor:pointer;accent-color:var(--accent)}
+.tool textarea{min-height:130px}
+.tool button:not(.primary),.tool select{border:1px solid var(--line);padding:8px 13px;font:500 14px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--body);background:var(--panel);border-radius:8px;max-width:100%}
+.tool select{min-width:min(220px,100%);font-size:16px}
+.tool button:hover:not(.primary),.tool select:hover{border-color:var(--muted);color:var(--text)}
+.tool button:disabled{cursor:progress;opacity:.55}
+.tool button[aria-pressed=true],.inspect[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
+.choices,.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.flow,.graph{background:radial-gradient(var(--dot) 1px,transparent 1px) center / 15px 15px,var(--bg);border-radius:10px;border:1px solid var(--rule)}
+.flow{padding:42px 14px;justify-content:center;color:var(--accent);flex-wrap:nowrap}
+.flow button{min-height:55px;flex:1}
+.result:empty{display:none}
+.result:not(:empty){padding-top:18px;border-top:1px solid var(--line)}
+.result strong{color:var(--text)}
+.bar-line{display:grid;grid-template-columns:10ch 1fr minmax(9ch,auto);align-items:center;gap:12px;margin-bottom:14px}
+.bar-line span:last-child{text-align:right}
+.bar-line div,.bar-line i{height:7px;border-radius:6px;background:var(--line)}
+.bar-line i{display:block;background:var(--accent)}
+.bar-line:nth-child(2) i{background:var(--text)}
+.bar-line:nth-child(3) i{background:var(--muted)}
+.lab pre,.console{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:16px;white-space:pre-wrap;overflow:auto;color:var(--accent)}
+.console{max-height:340px;min-height:180px}
+.tool[data-tool=terminal] form{display:flex}
+.tool[data-tool=terminal] input{font-family:var(--mono);min-width:0}
+.tool ol{padding-left:24px}
+.tool ol li{padding:7px}
+.tool li::marker{color:var(--accent)}
+.data-list,.milestones{display:grid;gap:10px}
+.data-list+.data-list{padding-top:22px;border-top:1px solid var(--line);margin-top:20px}
+.data-list .resources{margin:0;gap:8px 15px}
+.data-list>a{width:fit-content}
+.milestones>div{display:grid;grid-template-columns:18ch 1fr;gap:8px;align-items:baseline;position:relative;padding:8px 0 8px 20px;border-left:1px solid var(--line)}
+.milestones>div:before{content:"";position:absolute;top:16px;left:-4px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.compare{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:9px}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.scene{padding:clamp(18px,4vw,36px);background:var(--panel);border-radius:10px;border:1px solid var(--rule)}
+.scene small{white-space:pre-wrap}
+.scene[class*=era] h3{margin:40px 0 12px;font-size:clamp(24px,4vw,38px)}
+.scene.era0{background:#eff5ff;color:#273468;text-align:center}
+.era0 h3,.era0 small{color:#272254;font-family:Arial,sans-serif}
+.era1{background:#141325;color:#e4dff8}
+.era1 h3,.era1 small{font-family:var(--mono);color:#d6b5ff}
+.era2{background:linear-gradient(0deg,#000c,#0008),url(/images/sunset.webp) center/cover;color:white}
+.era2 small,.era2 h3{color:white}
+.desktop{position:relative;height:410px;border-radius:10px;overflow:hidden;isolation:isolate;background:url(/images/sunset.webp) center/cover}
+.window{position:absolute;width:min(315px,96%);max-height:96%;overflow:auto;box-shadow:0 10px 26px #0005;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(14px);padding:16px;font-size:14px}
+.window .row{cursor:move;touch-action:none;user-select:none;flex-wrap:nowrap;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}
+.window .row button{padding:2px 9px;font-size:18px}
+.graph{position:relative;height:420px;overflow:hidden;isolation:isolate}
+.graph a,.graph strong{position:absolute;width:max-content;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;background:var(--raised);border:1px solid var(--line);padding:10px 14px;border-radius:10px;max-width:30%;line-height:1.25}
+.graph strong{color:var(--accent);border-color:var(--accent)}
+.graph i{position:absolute;display:block;top:50%;left:50%;height:1px;transform-origin:0 0;z-index:-1;background:repeating-linear-gradient(90deg,var(--muted) 0 4px,transparent 4px 8px)}
+.graph a:hover{border-color:var(--accent)}
+/* Inspector intentionally leaves the document layout intact. */
+.xray [data-component]{outline:1px dashed color-mix(in srgb,var(--accent) 58%,transparent);outline-offset:-1px}
+.xray [data-component].inspecting{outline:2px solid var(--accent);outline-offset:-2px;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
+.xray{padding-bottom:245px}
+#inspector{position:fixed;z-index:30;right:16px;bottom:16px;width:min(365px,calc(100% - 32px));padding:16px;border:1px solid var(--accent);background:var(--panel);box-shadow:0 8px 40px #0004;border-radius:13px;color:var(--body);font:12px/1.55 var(--mono);max-height:42dvh;overflow:auto;overflow-wrap:anywhere}
+#inspector.top{top:72px;bottom:auto}
+#inspector .entry-line strong{margin-right:auto}
+#inspector strong,#inspector a,#inspector summary{color:var(--accent)}
+#inspector button{padding:3px 7px;border:1px solid var(--line);border-radius:6px}
+#inspector li{margin:6px 0}
+#part,#timing,#inspector details{margin:9px 0;white-space:pre-line}
+#timing{color:var(--muted)}
+.star{position:fixed;top:-30px;color:var(--accent);pointer-events:none;z-index:50;animation:starfall 2.4s linear forwards}
+@keyframes starfall{to{transform:translateY(110vh) rotate(270deg)}}
+.constellation{background-size:8px 8px}
+@media(max-width:810px){.bar{gap:8px}.bar nav{gap:15px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+ .flow{flex-direction:column;padding:18px;gap:2px}
+ .flow button{width:85%;min-height:40px}
+ .flow span{transform:rotate(90deg)}
+ .graph a,.graph strong{font-size:12px;padding:9px 5px}
+ .milestones>div{grid-template-columns:1fr;gap:3px}
+ .bar-line{gap:6px;font-size:12px}
+ .tool button:not(.primary){padding:8px 10px}
+ .feature-grid{column-gap:14px}
+ .feature-grid a{font-size:14px}
+ #inspector{right:8px;bottom:8px;padding:12px;width:calc(100% - 16px);max-height:34dvh}
+}
+@media(max-width:420px){.directory-group .feature-grid{grid-template-columns:1fr}}
+@media print{#inspector,.tool button{display:none}.xray [data-component]{outline:0}}

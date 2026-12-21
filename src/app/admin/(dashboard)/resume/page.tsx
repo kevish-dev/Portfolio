@@ -1,3 +1,4 @@
+import { newerUpload, packagedResume } from '@/lib/resume.mjs'
 import { requireAdmin } from '@/lib/admin'
 import { RESUME_BUCKET, dbSelect, isSupabaseConfigured, storagePublicUrl } from '@/lib/supabase'
 import { deleteResume } from '../../actions'
@@ -20,8 +21,9 @@ export default async function ResumeAdminPage() {
     <div className="flex flex-col gap-6">
       <h1 className="text-2xl font-bold">Resume</h1>
       <p className="text-gray-700">
-        The newest upload is shown on <a href="/resume" className="text-blue-700 underline">/resume</a>.
-        With no uploads, the site falls back to the bundled PDF.
+        The <a href="/resume" className="text-blue-700 underline">public résumé</a> uses the newer of the
+        {' '}<a href={packagedResume} className="text-blue-700 underline">bundled PDF</a> and your latest upload.
+        {!error && !newerUpload(versions[0]) && ' The bundled PDF is currently active.'}
       </p>
       {error && <p role="alert" className="rounded-lg border border-red-300 bg-red-50 p-4 text-red-800">{error}</p>}
       <UploadForm />
@@ -40,7 +42,7 @@ export default async function ResumeAdminPage() {
                   {new Date(v.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })}
                   {' · '}{(v.size_bytes / 1024).toFixed(0)} KB
                 </span>
-                {i === 0 ? (
+                {i === 0 && newerUpload(v) ? (
                   <span className="rounded-full bg-[#c5f467] px-2 font-semibold">Live</span>
                 ) : (
                   <form action={deleteResume} className="ml-auto">

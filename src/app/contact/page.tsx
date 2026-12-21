@@ -1,3 +1,4 @@
+import StructuredData from '@/components/StructuredData'
 import PageShell from '@/components/PageShell'
 import ContactForm from './ContactForm'
 import { CONTACT_EMAIL } from '@/data/site'
@@ -12,6 +13,7 @@ export const metadata = pageMetadata({
 export default function ContactPage() {
   return (
     <PageShell>
+      <StructuredData page="Contact" />
       <div className="contact-content">
         <h1 className="text-4xl font-black mb-4">Contact Kevish Sewliya</h1>
         <p className="text-gray-700 mb-8">

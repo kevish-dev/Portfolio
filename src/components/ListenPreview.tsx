@@ -101,14 +101,14 @@ export default function ListenPreview() {
         <div className="record" aria-hidden="true" />
         <div className="track">
           <strong>Listen Together</strong>
-          <span>{failed ? 'Audio unavailable' : 'UnchartedOS'}</span>
+          <span>{failed ? 'Audio unavailable' : playing ? 'Pause audio sample' : 'Play audio sample'}</span>
           <div className="levels" aria-hidden="true">
             {Array.from({ length: 38 }, (_, i) => (
               <i key={i} style={{ height: 3 + Math.round(Math.sin(i * 4.1) ** 2 * 10), animationDelay: `-${i * 130}ms` }} />
             ))}
           </div>
         </div>
-        <button onClick={toggle} disabled={failed} aria-label={playing ? 'Pause music preview' : 'Play music preview'}>
+        <button onClick={toggle} disabled={failed} aria-label={playing ? 'Pause audio sample' : 'Play audio sample'}>
           {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
         </button>
       </div>
