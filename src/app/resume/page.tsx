@@ -4,7 +4,7 @@ import { RESUME_BUCKET, dbSelect, isSupabaseConfigured, storagePublicUrl } from 
 
 export const metadata = pageMetadata({
   title: 'Resume',
-  description: 'Resume of Kevish Sewliya, full-stack developer and CS & AI student at Newton School of Technology. View it online or download the PDF.',
+  description: 'Resume of Kevish Sewliya, software engineer and student at Newton School of Technology. View it online or download the PDF.',
   path: '/resume',
 })
 

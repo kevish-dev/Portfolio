@@ -1,6 +1,6 @@
 export const SITE_URL = 'https://kevish.dev'
 export const SITE_NAME = 'Kevish Sewliya'
-export const JOB_TITLE = 'Full Stack Engineer'
+export const JOB_TITLE = 'Software Engineer'
 
 export const CONTACT_EMAIL = 'prokevish07@gmail.com'
 
@@ -29,4 +29,4 @@ export const sameAs = [
 ]
 
 export const SITE_DESCRIPTION =
-  'Kevish Sewliya: full-stack developer, CS & AI student at Newton School of Technology and Dev Club Secretary General. Built Love LeetCode (200+ users).'
+  'Kevish Sewliya is a software engineer building backend systems, native Mac apps and developer tools. Explore UnchartedOS, DCODE and Love LeetCode.'

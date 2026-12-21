@@ -9,7 +9,7 @@ export function pageMetadata({ title, description, path, type = 'website' }: {
 }): Metadata {
   const fullTitle = `${title} | ${SITE_NAME}`
   // Child pages that set openGraph replace the root one, so re-attach the generated image.
-  const image = { url: '/opengraph-image', width: 1200, height: 630, alt: `${SITE_NAME} - Full Stack Engineer` }
+  const image = { url: '/opengraph-image', width: 1200, height: 630, alt: `${SITE_NAME} - Software Engineer` }
   return {
     title,
     description,

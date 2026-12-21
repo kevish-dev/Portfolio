@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Kevish Sewliya - Full Stack Engineer'
+export const alt = 'Kevish Sewliya - Software Engineer'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -15,7 +15,7 @@ export default function OpengraphImage() {
           flexDirection: 'column',
           justifyContent: 'center',
           padding: 80,
-          background: '#f4f5f6',
+          background: '#fff',
           color: '#000',
         }}
       >
@@ -25,13 +25,13 @@ export default function OpengraphImage() {
             marginTop: 24,
             fontSize: 48,
             fontWeight: 600,
-            background: '#c5f467',
+            background: '#ff670d',
             padding: '8px 24px',
             borderRadius: 999,
             alignSelf: 'flex-start',
           }}
         >
-          Full Stack Engineer
+          Software Engineer
         </div>
         <div style={{ marginTop: 48, fontSize: 30, color: '#555' }}>kevish.dev</div>
       </div>

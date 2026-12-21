@@ -14,8 +14,7 @@ export default function ViewCount() {
 
   if (visits === null) return null
   return (
-    <p className="text-center mt-2 text-xs text-gray-500">
-      <span aria-hidden="true">👀 </span>
+    <p>
       {visits.toLocaleString('en-IN')} {visits === 1 ? 'visit' : 'visits'} to this site
     </p>
   )

@@ -1,13 +1,13 @@
 import Link from 'next/link'
 import PageShell from '@/components/PageShell'
-import { projects } from '@/data/projects'
-import { socialUrls, SITE_URL } from '@/data/site'
+import Education from '@/components/Education'
+import GitHubContributions from '@/components/GitHubContributions'
+import { SITE_NAME, SITE_URL } from '@/data/site'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
   title: 'About',
-  description:
-    'About Kevish Sewliya: full-stack developer, CS & AI student at Newton School of Technology and Secretary General of Dev Club. Built Love LeetCode.',
+  description: 'Kevish Sewliya, software engineer and student at Newton School of Technology, Rishihood University. My work in backend systems, Mac apps and open source.',
   path: '/about',
   type: 'profile',
 })
@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 const aboutJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  mainEntity: { '@type': 'Person', name: 'Kevish Sewliya', url: SITE_URL },
+  mainEntity: { '@type': 'Person', name: SITE_NAME, url: SITE_URL },
 }
 
 export default function AboutPage() {
@@ -25,66 +25,18 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd).replace(/</g, '\\u003c') }}
       />
-      <h1 className="text-4xl font-black mb-6">About Kevish Sewliya</h1>
-      <div className="flex flex-col gap-4 text-gray-700 leading-relaxed">
-        <p>
-          I&apos;m a full-stack developer and a computer science and AI student at Newton School of Technology,
-          Rishihood University (2024 to 2028). I build web products with React, TypeScript and Node.js.
-        </p>
-        <p>
-          I built Love LeetCode, a DSA practice platform with learning paths and an in-browser code editor that
-          has 200+ registered users. I am also the second-largest contributor by commits to DCODE, a student-led
-          open-source platform.
-        </p>
-        <p>
-          At Dev Club, the university&apos;s developer community, I joined as a member in September 2024, became a
-          Maven in February 2025, leading development teams on club projects, and have been Secretary General
-          since September 2025. I run technical sessions and workshops for junior members.
-        </p>
-        <p>
-          In 2025 I was a frontend developer on the team that rebuilt the Neutron Fest website from scratch for the
-          festival&apos;s second edition, Neutron 2.0. The site received 200K+ views, and the festival drew 2K+
-          attendees through paid registrations.
-        </p>
+      <h1>About me</h1>
+      <div className="about-bio flex max-w-2xl flex-col gap-5">
+        <p>I’m Kevish Sewliya, a software engineer. I got interested in native Mac development because I wanted to see what else the lock screen could do. That question turned into <Link href="/projects/unchartedos">UnchartedOS</Link>, a music app that can also play audio across nearby Macs.</p>
+        <p>I work with clients on booking platforms and the tools their teams use to manage payments and day-to-day operations. During my internships I worked on pricing at Kixar and academic document processing at SortMyPrep.</p>
+        <p>I built <Link href="/projects/love-leetcode">Love LeetCode</Link> for people practicing algorithms. More than 200 people have registered. I also helped build <Link href="/projects/dcode">DCODE</Link> with a fellow developer at DevClub so students could keep contributing to open source throughout the year.</p>
       </div>
-
-      <h2 className="text-2xl font-bold mt-10 mb-4">Projects</h2>
-      <ul className="list-disc pl-5 text-gray-700 flex flex-col gap-2">
-        {projects.map((p) => (
-          <li key={p.slug}>
-            <Link href={`/projects/${p.slug}`} className="text-blue-700 underline">
-              {p.title}
-            </Link>
-            : {p.summary}
-          </li>
-        ))}
-      </ul>
-
-      <h2 className="text-2xl font-bold mt-10 mb-4">Elsewhere</h2>
-      <ul className="list-disc pl-5 text-gray-700 flex flex-col gap-2">
-        {[
-          ['GitHub', socialUrls.github],
-          ['LinkedIn', socialUrls.linkedin],
-          ['LeetCode', socialUrls.leetcode],
-          ['X', socialUrls.x],
-        ].map(([name, url]) => (
-          <li key={name}>
-            <a href={url} rel="me noopener noreferrer" className="text-blue-700 underline">
-              Kevish Sewliya on {name}
-            </a>
-          </li>
-        ))}
-        <li>
-          <Link href="/resume" className="text-blue-700 underline">
-            Resume
-          </Link>
-        </li>
-        <li>
-          <Link href="/contact" className="text-blue-700 underline">
-            Contact
-          </Link>
-        </li>
-      </ul>
+      <Education />
+      <section className="rows">
+        <h2>Open source</h2>
+        <p className="about-bio mb-6">During Hacktoberfest 2024, I opened six pull requests across four repositories. Two were merged.</p>
+        <GitHubContributions />
+      </section>
     </PageShell>
   )
 }

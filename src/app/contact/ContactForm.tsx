@@ -12,14 +12,14 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="self-start bg-[#c5f467] text-black py-3 px-8 rounded-full font-semibold transition-all duration-300 hover:bg-[#b5e457] disabled:opacity-60"
+      className="solid self-start disabled:opacity-60"
     >
       {pending ? 'Sending…' : 'Send message'}
     </button>
   )
 }
 
-const field = 'w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/30'
+const field = 'w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-500/30'
 
 export default function ContactForm() {
   const [state, action] = useFormState(sendMessage, initial)

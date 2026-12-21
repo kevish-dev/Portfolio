@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import ListenPreview from '@/components/ListenPreview'
 import PageShell from '@/components/PageShell'
 import { projects, getProject } from '@/data/projects'
 import { SITE_URL, SITE_NAME } from '@/data/site'
@@ -65,15 +66,18 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       <article>
         <h1 className="text-4xl font-black mb-2">{project.title}</h1>
         <p className="text-gray-600 mb-6">A case study by {SITE_NAME}</p>
-        <Image
-          src={project.image}
-          alt={project.imageAlt}
-          width={900}
-          height={600}
-          priority
-          sizes="(min-width: 896px) 896px, 100vw"
-          className="w-full h-auto rounded-xl shadow-lg"
-        />
+        {project.slug === 'unchartedos' && <ListenPreview />}
+        {project.image && project.imageAlt && (
+          <Image
+            src={project.image}
+            alt={project.imageAlt}
+            width={900}
+            height={600}
+            priority
+            sizes="(min-width: 768px) 680px, 90vw"
+            className="w-full h-auto rounded-xl"
+          />
+        )}
         <p className="mt-6 text-gray-700 leading-relaxed">{project.description}</p>
 
         {project.problem && (
@@ -100,11 +104,11 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             <List items={project.outcome} />
           </Section>
         )}
-        <Section title="Key decisions and trade-offs">
-          <p className="text-gray-700">
-            Coming soon: a write-up of the technical decisions behind {project.title}, and what I would do differently.
-          </p>
-        </Section>
+        {project.decisions && (
+          <Section title="Key decisions and trade-offs">
+            <List items={project.decisions} />
+          </Section>
+        )}
 
         <Section title="Links">
           <ul className="list-disc pl-5 flex flex-col gap-1">
@@ -123,7 +127,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               </li>
             )}
             <li>
-              <Link href="/#work" className="text-blue-700 underline">
+              <Link href="/projects" className="text-blue-700 underline">
                 All projects
               </Link>
             </li>

@@ -66,7 +66,6 @@ export default function GitHubContributions() {
   const [activeTab, setActiveTab] = useState("contributions");
   const [startMonth, setStartMonth] = useState("");
   const [endMonth, setEndMonth] = useState("");
-  const [animatedCells, setAnimatedCells] = useState<Set<string>>(new Set());
   const [hoveredCell, setHoveredCell] = useState<{
     weekIdx: number;
     dayIdx: number;
@@ -85,42 +84,6 @@ export default function GitHubContributions() {
   useEffect(() => {
     fetchGitHubData();
   }, []);
-
-  useEffect(() => {
-    if (contributions.length > 0 && !loading && activeTab === "contributions") {
-      const totalCells = contributions.reduce(
-        (acc, week) => acc + week.days.length,
-        0,
-      );
-      let cellIndex = 0;
-
-      const animateInterval = setInterval(() => {
-        if (cellIndex >= totalCells) {
-          clearInterval(animateInterval);
-          return;
-        }
-
-        let currentIndex = 0;
-        for (let weekIdx = 0; weekIdx < contributions.length; weekIdx++) {
-          for (
-            let dayIdx = 0;
-            dayIdx < contributions[weekIdx].days.length;
-            dayIdx++
-          ) {
-            if (currentIndex === cellIndex) {
-              setAnimatedCells((prev) =>
-                new Set(prev).add(`${weekIdx}-${dayIdx}`),
-              );
-            }
-            currentIndex++;
-          }
-        }
-        cellIndex++;
-      }, 5);
-
-      return () => clearInterval(animateInterval);
-    }
-  }, [contributions, loading, activeTab]);
 
   // GitHub API calls go through /api/github (server-side token + caching).
   const fetchWithAuth = (url: string) => fetch(url);
@@ -170,6 +133,7 @@ export default function GitHubContributions() {
       const userResponse = await fetchWithAuth(
         `/api/github/users/${username}`,
       );
+      if (!userResponse.ok) throw new Error("Profile unavailable");
       const userData = await userResponse.json();
 
       const accountCreationDate = new Date(userData.created_at);
@@ -194,7 +158,6 @@ export default function GitHubContributions() {
       await fetchContributions(userData, totalStars, accountAge);
     } catch (error) {
       console.error("Error fetching GitHub data:", error);
-      generatePlaceholderData();
     } finally {
       setLoading(false);
     }
@@ -211,7 +174,7 @@ export default function GitHubContributions() {
       );
       const data = await response.json();
 
-      if (data && data.contributions) {
+      if (response.ok && Array.isArray(data?.contributions)) {
         const allContributions = data.contributions.flat();
         const weeksToShow = 52;
         const daysNeeded = weeksToShow * 7;
@@ -275,7 +238,6 @@ export default function GitHubContributions() {
       }
     } catch (error) {
       console.error("Error fetching contributions:", error);
-      generatePlaceholderData();
     }
   };
 
@@ -361,75 +323,16 @@ export default function GitHubContributions() {
     }
   };
 
-  const generatePlaceholderData = () => {
-    const weeks: ContributionWeek[] = [];
-    const today = new Date();
-    const weeksToShow = 52;
-    let total = 0;
-
-    for (let w = weeksToShow - 1; w >= 0; w--) {
-      const weekDays: ContributionDay[] = [];
-      for (let d = 0; d < 7; d++) {
-        const date = new Date(today);
-        date.setDate(date.getDate() - (w * 7 + (6 - d)));
-        const count = Math.floor(Math.random() * 10);
-        total += count;
-        weekDays.push({
-          date: date.toISOString().split("T")[0],
-          count,
-          level:
-            count === 0
-              ? 0
-              : count <= 2
-                ? 1
-                : count <= 5
-                  ? 2
-                  : count <= 8
-                    ? 3
-                    : 4,
-        });
-      }
-      weeks.push({ days: weekDays });
-    }
-
-    setContributions(weeks);
-    setTotalContributions(total);
-
-    setStats({
-      publicRepos: 0,
-      followers: 0,
-      following: 0,
-      totalStars: 0,
-      accountAge: 0,
-      contributionsThisMonth: 0,
-      longestStreak: 0,
-      currentStreak: 0,
-    });
-
-    const startDate = new Date(today);
-    startDate.setDate(startDate.getDate() - weeksToShow * 7);
-    setStartMonth(
-      startDate.toLocaleDateString("en-US", {
-        month: "short",
-        year: "2-digit",
-      }),
-    );
-    setEndMonth(
-      today.toLocaleDateString("en-US", { month: "short", year: "2-digit" }),
-    );
-  };
-
-  const getLevelColor = (level: number, isAnimated: boolean) => {
-    if (!isAnimated) return "#ebedf0";
+  const getLevelColor = (level: number) => {
     switch (level) {
       case 1:
-        return "#d4f0c4";
+        return "#ffdfc8";
       case 2:
-        return "#a8e085";
+        return "#ffb17d";
       case 3:
-        return "#7cc754";
+        return "#ff802f";
       case 4:
-        return "#c5f467";
+        return "#d85200";
       default:
         return "#ebedf0";
     }
@@ -527,6 +430,15 @@ export default function GitHubContributions() {
             <div className="h-32 bg-gray-200 rounded"></div>
           </div>
         </div>
+      </div>
+    );
+  }
+
+  if (!stats) {
+    return (
+      <div className="mt-6 border-t pt-4">
+        {widgetHeader}
+        <p className="text-sm text-neutral-600">GitHub activity is temporarily unavailable.</p>
       </div>
     );
   }
@@ -765,8 +677,6 @@ export default function GitHubContributions() {
                     {contributions.map((week, weekIdx) => (
                       <div key={weekIdx} className="flex flex-col gap-[2px]">
                         {week.days.map((day, dayIdx) => {
-                          const cellKey = `${weekIdx}-${dayIdx}`;
-                          const isAnimated = animatedCells.has(cellKey);
                           const isHovered =
                             hoveredCell?.weekIdx === weekIdx &&
                             hoveredCell?.dayIdx === dayIdx;
@@ -776,12 +686,7 @@ export default function GitHubContributions() {
                               key={dayIdx}
                               className="w-[10px] h-[10px] rounded-[2px] cursor-pointer transition-all duration-150 hover:scale-125"
                               style={{
-                                backgroundColor: getLevelColor(
-                                  day.level,
-                                  isAnimated,
-                                ),
-                                transform: isAnimated ? "scale(1)" : "scale(0)",
-                                opacity: isAnimated ? 1 : 0,
+                                backgroundColor: getLevelColor(day.level),
                               }}
                               onMouseEnter={(e) => {
                                 const rect =
@@ -839,10 +744,10 @@ export default function GitHubContributions() {
               <div className="flex items-center justify-end gap-1 mt-2 text-xs text-gray-600">
                 <span className="text-[10px]">Less</span>
                 <div className="w-2.5 h-2.5 rounded-sm bg-[#ebedf0]"></div>
-                <div className="w-2.5 h-2.5 rounded-sm bg-[#d4f0c4]"></div>
-                <div className="w-2.5 h-2.5 rounded-sm bg-[#a8e085]"></div>
-                <div className="w-2.5 h-2.5 rounded-sm bg-[#7cc754]"></div>
-                <div className="w-2.5 h-2.5 rounded-sm bg-[#c5f467]"></div>
+                <div className="w-2.5 h-2.5 rounded-sm bg-[#ffdfc8]"></div>
+                <div className="w-2.5 h-2.5 rounded-sm bg-[#ffb17d]"></div>
+                <div className="w-2.5 h-2.5 rounded-sm bg-[#ff802f]"></div>
+                <div className="w-2.5 h-2.5 rounded-sm bg-[#d85200]"></div>
                 <span className="text-[10px]">More</span>
               </div>
             </div>

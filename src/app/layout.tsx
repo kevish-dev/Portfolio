@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Poppins } from 'next/font/google'
 import './globals.css'
 import ViewTracker from '@/components/ViewTracker'
 import {
@@ -9,13 +8,6 @@ import {
   SITE_DESCRIPTION,
   sameAs,
 } from '@/data/site'
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-poppins',
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -69,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={poppins.variable}>
+    <html lang="en">
       <body>
         <script
           type="application/ld+json"
