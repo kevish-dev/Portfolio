@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">kevish.dev by Kevish Sewliya</title>
+  <desc id="desc">Four isometric keyboard shortcuts for projects, quick links, contact and the author.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif }
+    @media (prefers-reduced-motion: no-preference) {
+      .cap { animation: settle .55s ease-out backwards }
+      .command { animation-delay: .09s }
+      .mail { animation-delay: .18s }
+      .brand { animation-delay: .27s }
+      @keyframes settle {
+        from { transform: translateY(-16px) }
+        65% { transform: translateY(4px) }
+        85% { transform: translateY(-1px) }
+        to { transform: translateY(0) }
+      }
+    }
+  </style>
+  <defs>
+    <pattern id="grid" width="88" height="56" patternUnits="userSpaceOnUse" x="40" y="2">
+      <path d="M0 0L88 56M88 0L0 56" fill="none" stroke="#c5b6aa" stroke-dasharray="2 4"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop offset=".4" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="guides"><ellipse cx="920" cy="180" rx="337" ry="260" fill="url(#fade)"/></mask>
+    <linearGradient id="pearl" x2=".25" y2="1">
+      <stop stop-color="#e8e6e2"/><stop offset=".74" stop-color="#f8f7f4"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="porcelain">
+      <stop stop-color="#d6d3cf"/><stop offset=".08" stop-color="#f5f3ef"/><stop offset=".43" stop-color="#efede9"/>
+      <stop offset=".5" stop-color="#dfded9"/><stop offset=".58" stop-color="#c7c4c0"/><stop offset=".94" stop-color="#bdbbb7"/><stop offset="1" stop-color="#d6d5d0"/>
+    </linearGradient>
+    <linearGradient id="orange" x2=".25" y2="1">
+      <stop stop-color="#ff5705"/><stop offset="1" stop-color="#ff812f"/>
+    </linearGradient>
+    <linearGradient id="amber">
+      <stop stop-color="#ed5904"/><stop offset=".08" stop-color="#ff8a39"/><stop offset=".44" stop-color="#ff761d"/>
+      <stop offset=".5" stop-color="#ff6511"/><stop offset=".6" stop-color="#eb4800"/><stop offset=".94" stop-color="#d73f00"/><stop offset="1" stop-color="#ff6410"/>
+    </linearGradient>
+    <filter id="shadow" x="-40%" y="-60%" width="180%" height="220%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+    <path id="ray" d="M-2 -19H3L2 -5H-2Z"/>
+    <g id="spokes">
+      <use xlink:href="#ray"/><use xlink:href="#ray" transform="rotate(30)"/><use xlink:href="#ray" transform="rotate(60)"/>
+    </g>
+    <g id="mark">
+      <use xlink:href="#spokes"/><use xlink:href="#spokes" transform="rotate(90)"/>
+      <use xlink:href="#spokes" transform="rotate(180)"/><use xlink:href="#spokes" transform="rotate(270)"/>
+    </g>
+    <!-- Key geometry mirrors src/components/Keycaps.tsx. -->
+    <path id="side" d="M-69 -4L-8 -42Q0 -47 8 -42L69 -4Q73 -1 74 6L79 30Q81 40 73 45L11 85Q0 92 -11 85L-73 45Q-81 40 -79 30L-74 6Q-73 -1 -69 -4Z"/>
+    <path id="face" d="M-67 -6L-10 -42Q0 -48 10 -42L67 -6Q77 0 67 7L10 43Q0 49 -10 43L-67 7Q-77 0 -67 -6Z"/>
+    <g id="key">
+      <use xlink:href="#side" fill="url(#porcelain)" stroke="#c6c3bf"/>
+      <use xlink:href="#face" fill="url(#pearl)" stroke="white" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="358" rx="26" fill="#faf9f7" stroke="#ebe7e2" stroke-width="2"/>
+  <rect x="575" y="2" width="623" height="356" rx="24" fill="url(#grid)" mask="url(#guides)"/>
+  <use xlink:href="#mark" transform="translate(97 89)" fill="#ff670d"/>
+  <text x="130" y="98" font-size="27" font-weight="600" letter-spacing="-.9" fill="#242321">Kevish Sewliya</text>
+  <text x="72" y="216" font-size="114" font-weight="700" letter-spacing="-4" fill="#1c1c1b">kevish<tspan fill="#ff670d">.</tspan>dev</text>
+  <text x="79" y="276" font-size="26" letter-spacing="-.65" fill="#615e59">Developer tools, native apps &amp; backend systems</text>
+
+  <g transform="translate(920 154) scale(1.08)">
+    <path d="M-189 -84h14m-7 -7v14M175 -84h14m-7 -7v14M-189 84h14m-7 -7v14M175 84h14m-7 -7v14" stroke="#ff670d" stroke-width="1.6"/>
+    <path d="M0 -48L168 52 0 160 -168 52Z" opacity=".28" fill="#643308" filter="url(#shadow)"/>
+    <g transform="translate(0 -54)">
+      <g class="cap">
+        <use xlink:href="#key"/>
+        <path transform="matrix(.85 .54 -.85 .54 0 -1)" d="M-9 -7L-16 0 -9 7M9 -7L16 0 9 7M4 -13L-4 13"
+              stroke="#51504e" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+      </g>
+    </g>
+    <g transform="translate(-86 0)">
+      <g class="cap command">
+        <use xlink:href="#key"/>
+        <path transform="matrix(.85 .54 -.85 .54 0 -1)" d="M-11 -6H11A5 5 0 1 0 6 -11V11A5 5 0 1 0 11 6H-11A5 5 0 1 0 -6 11V-11A5 5 0 1 0 -11 -6Z"
+              fill="none" stroke="#51504e" stroke-width="3.3"/>
+      </g>
+    </g>
+    <g transform="translate(86 0)">
+      <g class="cap mail">
+        <use xlink:href="#key"/>
+        <g transform="matrix(.85 .54 -.85 .54 0 -1)" fill="none" stroke="#51504e" stroke-width="3.2">
+          <rect x="-15" y="-12" width="30" height="24" rx="4"/>
+          <path d="M-15 -8L-2 1Q0 3 2 1L15 -8"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0 54)">
+      <g class="cap brand">
+        <use xlink:href="#side" fill="url(#amber)" stroke="#d64700"/>
+        <use xlink:href="#face" fill="url(#orange)" stroke="#ffac70" stroke-width="2"/>
+        <use xlink:href="#mark" transform="matrix(.74 .47 -.74 .47 0 -1)" fill="white"/>
+      </g>
+    </g>
+  </g>
+</svg>
