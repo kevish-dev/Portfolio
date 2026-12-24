@@ -9,13 +9,13 @@ export const posts = {
     modified:'2026-12-21', path:'blog/listen-together/', topic:'UnchartedOS · Audio engineering',
     title:'Why the host Mac waits before playing audio in UnchartedOS',
     description:'How Listen Together in UnchartedOS handles network jitter, independent clocks and speaker latency to synchronize audio across Macs.',
-    related:['unchartedos','Counter']
+    related:['unchartedos','sync','behind-the-scenes','Counter']
   },
   Batch: {
     modified:'2026-12-21', path:'blog/dcode-github-contributions/', topic:'DCODE · MongoDB',
     title:'Counting pull requests without counting every update',
     description:'A worked example of how I think about GitHub events, MongoDB queries and scheduled contribution summaries for DCODE.',
-    related:['dcode','OpenSource'],
+    related:['dcode','OpenSource','decisions'],
     sections:[
       ['One pull request, three changes', 'Suppose I open a pull request on Monday, push a fix on Tuesday and merge it on Friday. How many contributions did I make? For a list of merged pull requests the answer is one. For a timeline of activity, all three changes are interesting. A counter that goes up once per notification answers neither question reliably.'],
       ['Start with the question on the screen', 'A profile might show “merged this month” beside a streak of active days. The first needs the merge date. The second needs a date for each qualifying activity. If I keep only the latest status, I can display the merge but lose the earlier activity. If I add up all events, I can overcount the merge.'],
@@ -60,7 +60,8 @@ export const questions = [
   ['What was your role in DCODE?', 'I co-developed DCODE with a fellow DevClub member. My work included backend setup, data modeling and processing GitHub activity with MongoDB aggregation and batch writes.', 'dcode'],
   ['What is Love LeetCode?', 'I built Love LeetCode for coding practice with curated problems, a Monaco Editor workspace, test execution through Judge0 and personal playlists. More than 200 people had registered by December 2026.', 'love-leetcode'],
   ['Where can I see your AI engineering work?', 'I worked on academic document extraction and OCR validation at SortMyPrep. In a separate client project, GDMI, I added AI-assisted tag scanning with a manual review step.', 'OCR'],
-  ['What freelance work have you done?', 'My client projects include a travel booking platform and CRM, a mentorship marketplace with video calls and a jewellery calculator. I work on requirements, implementation, deployment and maintenance.', 'Experience'],
+  ['How can I check the audio sync example?', 'The simulator lets you change packet arrival time and speaker latency. The listening session tests cover scheduling in code. Measuring the gap between two real speakers would require recording their output against a shared clock.', 'proof'],
+  ['What freelance work have you done?', 'My client projects include a travel booking platform and CRM, a mentorship marketplace with video calls and a jewellery calculator. I work on requirements, implementation, deployment and maintenance.', 'case-studies'],
   ['Where can I find your résumé and contact details?', 'My résumé is available as a printable web page. For a role or project, email '+email+' with the scope, timeline and the best way to reach you.', 'Resume']
 ]
 

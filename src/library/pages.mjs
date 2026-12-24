@@ -42,9 +42,9 @@ function profilePage(key,root){
     <p>My freelance work starts with a different kind of question. After someone books a trip, what does the travel team need to see the next morning? For ${link(root,'hangover-trails')} I worked across checkout, payments and the agency’s internal tools. For ${link(root,'peersupport')} I connected a student’s booking to a video appointment with a mentor.</p>
     <h2>Learning and teaching</h2>
     <p>I’m studying for a B.Tech in Artificial Intelligence, with graduation expected in 2028. In computer architecture, my group built a single-cycle processor. I owned the ${link(root,'mips-memory','memory interface')}. During my internship at SortMyPrep I worked on ${link(root,'OCR','academic document extraction')}.</p>
-    <p>As General Secretary of DevClub, I mentor developers across the open source, full-stack and mobile teams. A fellow member and I built ${link(root,'dcode')} to make it easier for students to keep contributing throughout the year.</p>
+    <p>As ${link(root,'leadership','General Secretary of DevClub')}, I mentor developers across the open source, full-stack and mobile teams. A fellow member and I built ${link(root,'dcode')} to make it easier for students to keep contributing throughout the year.</p>
     <div class="resources">${link(root,'Resume','View résumé')} ${link(root,'Contact','Get in touch')}</div>
-  </article>`+section('More about my work',links(root,['OpenSource','Experience','FAQ']),'more')
+  </article>`+section('More about my work',links(root,['short','Experience','OpenSource','stack','FAQ','press-kit']),'more')
   if(key==='Resume')return `<div class="inset cv"><h2>Kevish Sewliya</h2><p>Software Engineer · India</p>
     <div class="resources"><a href="mailto:${email}">${email}</a><a href="${github}">GitHub</a><a href="${social[1][3]}">LinkedIn</a>
     <button type="button" id="print" class="primary" hidden>Print or save PDF</button></div></div>`+
@@ -60,6 +60,7 @@ function profilePage(key,root){
     <p>I co-developed ${link(root,'dcode')} with a club member. My contributions include backend models, contribution processing, interface fixes and documentation. The <a href="${pages.dcode.project.repo}">DCODE repository</a> belongs to the community organization.</p>
     <h2>Public code to explore</h2>
     <p>For a local developer tool, see how ${link(root,'context-portal')} records an interrupted task. For Swift and audio scheduling, start with the <a href="${github}/UnchartedOS">UnchartedOS repository</a> and its listening-session tests. For a smaller example of a web API, see how <a href="${github}/marvel-counter">HeroCount</a> turns a Redis value into an SVG. My <a href="${github}/love-leetcode-platform">Love LeetCode frontend</a> shows how I organize a coding practice interface.</p>
+    <p>To check a change yourself, start with ${link(root,'proof','the tests and commits')} or read ${link(root,'Blog','my engineering notes')} for the reasoning behind the code.</p>
   </article>`+section('Merged pull requests',pulls,'pulls-list',view('GitHub',github))
   if(key==='Sitemap')return section('Portfolio',links(root,indexable.filter(k=>!['Sitemap','Blog','Projects'].includes(k)&&!pages[k].project&&!posts[k]&&!pages[k].group)),'portfolio')+
     section('Projects',links(root,projects.map(p=>p.slug)),'cases',view('All projects',root+'projects/'))+
@@ -111,8 +112,14 @@ function content(page,root){
       section('Related reading',links(root,post.related),'related')
   }
   if(page==='Experience')return section('Work',entries(work)+view('How I check academic OCR',root+paths.OCR),'work')+section('Community',entries(community),'community')+
-    section('Open Source',pulls,'open-source',`<a class="text-link" href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Akevish-dev" ${external}>GitHub ${icon('arrow-up-right')}</a>`)+ section('Education',entries(education),'education')
-  if(page==='Blog')return post(root)
+    section('Open Source',pulls,'open-source',`<a class="text-link" href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Akevish-dev" ${external}>GitHub ${icon('arrow-up-right')}</a>`)+ section('Education',entries(education),'education')+
+    section('Work in detail',links(root,['case-studies','leadership','OpenSource','timeline']),'details')
+  if(page==='Blog')return post(root)+`<article class="prose detail">
+    <h2>Try the examples</h2>
+    <p>In the ${link(root,'sync','audio timing simulator')}, move a packet past its playback deadline. Then use the ${link(root,'experiments','bandwidth calculator')} to see what happens to the host when a second Mac joins.</p>
+    <p>Why can a GitHub contribution take time to appear while a counter changes on a single request? Follow both paths in the ${link(root,'architecture','system diagrams')} and compare the ${link(root,'decisions','trade-offs behind those designs')}.</p>
+    <p>I also wrote up ${link(root,'source','how these notes become HTML, Markdown and feeds')}.</p>
+  </article>`
   return profilePage(page,root)
 }
 

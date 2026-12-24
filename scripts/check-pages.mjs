@@ -3,6 +3,7 @@ import { pages, absolute, indexable, domain } from '../src/library/catalog.mjs'
 const origin = process.argv[2] || 'http://127.0.0.1:3147'
 const titles = new Set(), descriptions = new Set(), files = new Set(), links = new Map()
 const errors = []
+const contentLinks = new Set()
 function check(value, message) {
   if (!value) errors.push(message)
 }
@@ -19,13 +20,15 @@ check(urls.length === indexable.length, 'sitemap count')
 for (const key of Object.keys(pages)) {
   if (key === 'Missing') continue
   const url = absolute(key), path = new URL(url).pathname
-  const html = await (await get(path)).text()
+  const response = await get(path)
+  const html = await response.text()
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1]
   const description = html.match(/name="description" content="([^"]+)"/)?.[1]
-  const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1]
+  const canonicals = [...html.matchAll(/<link\b[^>]*rel="canonical"[^>]*>/gi)]
+  const canonical = canonicals[0]?.[0].match(/\bhref="([^"]+)"/)?.[1]
   check(title && !titles.has(title), path+' duplicate or missing title')
   check(description && !descriptions.has(description), path+' duplicate or missing description')
-  check(canonical && new URL(canonical).href === url, path+' canonical')
+  check(canonicals.length === 1 && canonical && new URL(canonical).href === url, path+' canonical')
   check((html.match(/<h1[ >]/g)||[]).length === 1, path+' H1')
   check(!html.includes('resume.kevish.dev'), path+' wrong origin')
   const data = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1]
@@ -33,6 +36,15 @@ for (const key of Object.keys(pages)) {
   check(urls.includes(url) === indexable.includes(key), path+' sitemap')
   check(html.includes('name="robots" content="noindex') === !indexable.includes(key), path+' robots')
   if (indexable.includes(key)) {
+    check(!/\b(noindex|none)\b/i.test(response.headers.get('x-robots-tag') || ''),path+' indexing blocked by header')
+    // Sitewide navigation and the directory can mask pages with no related reading.
+    if (key !== 'Sitemap') {
+      const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || ''
+      for (const [,href] of main.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
+        const dest = new URL(href,url)
+        if (dest.origin === domain && dest.pathname !== path) contentLinks.add(dest.pathname)
+      }
+    }
     const markdown = path.replace(/\/$/,'')+'/index.md'
     check(html.includes('href="'+domain+markdown+'"'), path+' alternate')
     files.add(markdown)
@@ -50,6 +62,10 @@ for (const key of Object.keys(pages)) {
   links.set(path,destinations)
 }
 const seen = new Set(['/'])
+for (const key of indexable) {
+  const path = new URL(absolute(key)).pathname
+  if (key !== 'Home' && key !== 'Sitemap') check(contentLinks.has(path),path+' lacks a link from another page’s main content')
+}
 for (const path of seen) {
   for (const dest of links.get(path) || []) {
     if (links.has(dest)) seen.add(dest)

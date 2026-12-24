@@ -61,7 +61,7 @@ export const cases = {
       ['Getting a window onto the lock screen', 'I used SwiftUI and AppKit for the interface, MediaRemote for playback information and SkyLight for window placement. Those last two are private macOS frameworks. A system update can change their behavior, so I keep the parts that talk to them separate from the lyrics and artwork views.'],
       ['What keeps the lyrics in time?', 'The player matches the playback position to timestamps from LRCLIB. Tracks with word timings can highlight one word at a time. When a track only has line timings, the interface follows the current line. Selecting a timed line seeks in the source app.'],
       ['How does UnchartedOS keep Macs in sync?', 'The host sends timestamped audio and schedules a local copy. Each Mac subtracts its reported output latency from the target time. The schedule adds at least 500 ms of buffering so guests have time to receive the audio. That delay tells us how long the host waits, not the measured difference between two speakers.']
-    ], related: ['Article','herocount']
+    ], related: ['Article','behind-the-scenes','herocount']
   },
   dcode: {
     title: 'DCODE — GitHub Contribution Tracking',
@@ -114,8 +114,9 @@ export const cases = {
     sections: [
       ['Where does AI help?', 'Reading a small jewellery tag and typing the same fields into a calculator is repetitive. I added a scanning path that suggests values from the tag. Staff can review those values, fix a mistaken reading or enter the details manually.'],
       ['Why keep manual entry?', 'A blurred digit can change the calculation even when the rest of the tag reads correctly. Having both paths makes it possible to continue with a damaged tag. The calculation uses the reviewed fields and rates, so the person using the tool can see what went into the result.'],
+      ['How much can one digit matter?', 'Suppose a tag reads 8.5 g and the scan suggests 6.5 g. At an illustrative rate of ₹5,000 per gram, the weight component alone is ₹10,000 too low. I would correct the weight before saving the valuation. This example leaves out charges and taxes.'],
       ['Looking up a previous calculation', 'The React and TypeScript interface includes a history view, backed by Firestore. That gives staff a way to revisit a valuation without having to scan the physical tag again. I also built administrative controls and analytics.']
-    ], related: ['OCR','Experience']
+    ], related: ['OCR','case-studies','Experience']
   },
   herocount: {
     title: 'marvel-counter — HeroCount SVG visitor counter',
@@ -135,8 +136,9 @@ export const cases = {
     sections: [
       ['How do you navigate a festival?', 'Someone arriving from a workshop announcement already knows what they want. A first-time visitor may want to compare the competitions. Our team had to make both journeys work while giving the second edition of Neutron its own visual identity.'],
       ['Two approaches to the same information', 'The retro version puts the festival and countdown first. The desktop-inspired version uses familiar windows and icons to explore the program. In both designs, the useful unit is an event, with a description, a place on the schedule and a way to register.'],
+      ['A test for both layouts', 'Pick a workshop that overlaps a competition. Starting from the homepage, find the start time for each, open the workshop registration and return to the schedule. I would check whether a visitor can still tell which event they selected after switching between the two.'],
       ['My contribution', 'I worked with the organizers on the interactive frontend and event APIs. The React and Tailwind CSS implementation brought workshops, competition listings, registration and partner information together for the festival.']
-    ], related: ['OpenSource','mips-memory']
+    ], related: ['OpenSource','leadership','mips-memory']
   },
   'health-up': {
     title: 'Health Up fitness dashboard',
@@ -157,7 +159,8 @@ export const cases = {
       ['Where should a store go?', 'Our processor uses the same store instruction for writing to memory and talking to a device. My part was the interface between the processor and those destinations. The controller decodes the address and routes the request to RAM or to an I/O register.'],
       ['Two addresses with special meaning', 'In our design, writing to 0xFFFF0000 sends a value to the output register. Writing to 0xFFFF0004 signals a halt. A write to either of those addresses should leave ordinary data memory alone.'],
       ['How do you test a byte load?', 'Take a byte with the value 0xFF. A signed byte load should produce 0xFFFFFFFF in a 32-bit register. An unsigned load should produce 0x000000FF. The same stored byte gives two different expected answers, so the pair makes a good test of the extension logic.'],
+      ['A test for an accidental write', 'Here is a small test I would run in a simulator. Put 0x11223344 in RAM at address zero, then write 0x41 to the output register at 0xFFFF0000. Check the output and read address zero again. A decoder that only checks the low address bits could silently overwrite the original word.'],
       ['What else can go wrong?', 'I tested the instruction and data memories, byte stores, invalid addresses and misaligned word accesses. For a byte store, I also checked the neighboring bytes. A test that looks only at the new byte can miss an accidental overwrite of the rest of the word.']
-    ], related: ['About','unchartedos']
+    ], related: ['computer-networks','learnings','About']
   }
 }

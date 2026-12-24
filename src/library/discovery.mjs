@@ -68,13 +68,13 @@ function markdown(key,html){
     if(key==='dcode')parts.push('[My data model changes](https://github.com/DCODE-HQ/DCODE-platform/pull/17)')
     if(project.repo)parts.push(`[Source code](${project.repo})`)
     if(project.live)parts.push(`[Project website](${project.live})`)
-  }else if(posts[key] || key==='About' || key==='OpenSource'){
+  }else if(posts[key] || key==='Blog' || key==='About' || key==='OpenSource'){
     const article=html.match(/<article class="prose detail">([\s\S]*?)<\/article>/)[1]
     parts.push(textSections(article.replace(/<p class="byline">.*?<\/p>/,''),absolute(key)))
+    if(key==='Blog')parts.push(list(Object.keys(posts)))
     if(key==='Article')parts.push('Scheduled output in 1.2.0\n\n    ring.write(data, at: time - presentationLatency)',`[Source code](${pages.unchartedos.project.repo})`)
   }else if(key==='Contact')parts.push(contacts)
   else if(key==='FAQ')parts.push(sections(questions))
-  else if(key==='Blog')parts.push(list(Object.keys(posts)))
   else if(key==='Projects')parts.push(list(ids))
   else if(key==='Sitemap')parts.push(list(indexable.filter(k=>k!=='Sitemap')))
   else if(key==='Experience'||key==='Resume'){

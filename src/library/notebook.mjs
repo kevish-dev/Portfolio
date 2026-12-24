@@ -18,7 +18,7 @@ export const notes = {
   ],
   experiments:[
     ['A stateless upload service · design study','The idea is to accept paths and file metadata, send uploads to workers and return stable object IDs. The question I would test first is what happens when storage accepts a write but the client times out. Retrying with the same object ID should avoid creating another logical file.'],
-    ['How many audio streams fit?','The calculator below models uncompressed 48 kHz stereo with 32-bit samples. Each guest gets an individual stream. Doubling the guest count doubles the payload leaving the host. Headers, retransmissions and encryption overhead are excluded.']
+    ['How many audio streams fit?','The calculator below models uncompressed 48 kHz stereo with 32-bit samples. Each guest gets an individual stream. Each second carries 48,000 × 2 × 32 bits per guest. That works out to 3.072 Mbps for one guest and 24.576 Mbps for eight. The model says how much data the host sends. A packet can still arrive too late for playback on a link with enough capacity. Headers, retransmissions and encryption overhead are excluded.']
   ],
   shelf:[
     ['Audio engineering','Start with Apple’s audio timing documentation. Look for the distinction between a position in a stream and the host time at which that position should play.'],
@@ -84,6 +84,7 @@ export const notes = {
   ],
   source:[
     ['One catalog, several formats','The build reads project records, case studies and articles from src/. Each indexable page has HTML, metadata and a Markdown companion. Sitemap entries, feeds and profile JSON come from the same records.'],
+    ['Follow a note through the build','Take the article on audio timing. Its title and path live in src/library/catalog.mjs. The worked example lives in src/library/pages.mjs. The Markdown export extracts the headings and paragraphs from that same article. I can check the 435 ms deadline in both versions to catch a missing example.'],
     ['What runs in the browser?', 'The initial document contains the text. JavaScript adds interactions such as filters, the audio simulator and X-Ray Mode. Browser timing entries power the inspector. The terminal only maps a small command vocabulary to public routes.'],
     ['What needs a server?', 'The Node service handles read-only MCP requests, endpoint checks, view counts and moderated notes. Public profiles and article text are also available as static files. A plain static host cannot provide all of the server features.']
   ],
