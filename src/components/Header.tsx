@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { gsap } from 'gsap'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ArrowUpRight, Command, Menu, Search, X } from 'lucide-react'
@@ -63,16 +64,28 @@ export default function Header() {
   }, [query, pages.length])
 
   useEffect(() => {
+    const panel = dialog.current
+    if (!panel) return
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const reveal = gsap.fromTo(panel, { scale: .97, y: -10, opacity: .55 },
+        { scale: 1, y: 0, opacity: 1, duration: .28, ease: 'power3.out', paused: true, immediateRender: false })
+      const onOpen = () => { if (panel.open) reveal.restart() }
+      panel.addEventListener('toggle', onOpen)
+      return () => panel.removeEventListener('toggle', onOpen)
+    })
     const shortcut = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
-        const panel = dialog.current
-        if (panel?.open) panel.close()
-        else panel?.showModal()
+        if (panel.open) panel.close()
+        else panel.showModal()
       }
     }
     document.addEventListener('keydown', shortcut)
-    return () => document.removeEventListener('keydown', shortcut)
+    return () => {
+      document.removeEventListener('keydown', shortcut)
+      media.revert()
+    }
   }, [])
 
   return (

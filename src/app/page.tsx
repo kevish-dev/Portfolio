@@ -3,6 +3,7 @@ import { posts } from '@/library/catalog.mjs'
 import StructuredData from '@/components/StructuredData'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
+import MotionMain from '@/components/MotionMain'
 import Experience from '@/components/Experience'
 import Skills from '@/components/Skills'
 import Work from '@/components/Work'
@@ -12,6 +13,8 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import type { Metadata } from 'next'
 
+const flightPath = 'M0 156C76 211 200 112 154 81C111 53 68 196 222 120L259 99'
+
 export const metadata: Metadata = { robots: publicRobots, alternates: { canonical: '/', types: { ...feeds, 'text/markdown': '/index.md' } } }
 
 export default function Home() {
@@ -19,7 +22,7 @@ export default function Home() {
     <>
       <StructuredData page="Home" />
       <Header />
-      <main className="wrap">
+      <MotionMain className="wrap">
         <Hero />
         <Work />
         <Experience />
@@ -48,17 +51,24 @@ export default function Home() {
             </div>
           </div>
           <svg className="flight" viewBox="0 0 370 200" fill="none" aria-hidden="true">
-            <path d="M0 156C76 211 200 112 154 81C111 53 68 196 222 120L259 99"
+            <defs>
+              <mask id="flight-trail" maskUnits="userSpaceOnUse" x="-4" y="0" width="380" height="200">
+                <path d={flightPath} className="flight-trace" pathLength="1" stroke="white" strokeWidth="5" strokeDasharray="1" />
+              </mask>
+            </defs>
+            <path d={flightPath} mask="url(#flight-trail)"
               stroke="#ed8547" strokeWidth="1.6" strokeDasharray="5 6" strokeLinecap="round" />
-            <g className="plane" strokeLinejoin="round">
-              <path d="M203 66L339 23L277 97Z" fill="#ff8a42" />
-              <path d="M250 86L339 23L264 130Z" fill="#c44200" />
-              <path d="M264 130L267 97L288 105Z" fill="#e85a04" />
-              <path d="M267 97L339 23L315 120Z" fill="#ff670d" />
+            <g className="flight-position">
+              <g className="plane" strokeLinejoin="round">
+                <path d="M203 66L339 23L277 97Z" fill="#ff8a42" />
+                <path d="M250 86L339 23L264 130Z" fill="#c44200" />
+                <path d="M264 130L267 97L288 105Z" fill="#e85a04" />
+                <path d="M267 97L339 23L315 120Z" fill="#ff670d" />
+              </g>
             </g>
           </svg>
         </section>
-      </main>
+      </MotionMain>
       <Footer home />
     </>
   )

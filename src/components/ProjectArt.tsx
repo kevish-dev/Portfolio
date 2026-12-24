@@ -1,11 +1,17 @@
 import { Check, CircleDashed, GitBranch, Terminal, Video } from 'lucide-react'
 
 const tasks = ['Connect the form', 'Run desktop tests', 'Check mobile layout']
+const threads = [0, 1, 2, 3].map(i =>
+  `M-10 ${65 + 52*i} H100 Q125 ${65 + 52*i} 176 150 T300 150 H510 Q605 150 645 ${60 + 54*i} T840 ${60 + 54*i}`
+)
 
 export function CheckpointArt({ step = 1 }: { step?: number }) {
   return <div className="checkpoint-scene" data-step={step} aria-hidden="true">
     <svg viewBox="0 0 820 300" preserveAspectRatio="xMidYMid slice" fill="none">
-      {[0, 1, 2, 3].map(i => <path key={i} d={`M-10 ${65 + 52*i} H100 Q125 ${65 + 52*i} 176 150 T300 150 H510 Q605 150 645 ${60 + 54*i} T840 ${60 + 54*i}`} />)}
+        {threads.map(d => <path key={d} d={d} />)}
+        <g className="checkpoint-signals" stroke="#ed5800" strokeWidth="3" strokeLinecap="round">
+          {threads.map(d => <path key={d} d={d} pathLength="1" strokeDasharray=".045 1" strokeDashoffset=".045" />)}
+        </g>
     </svg>
     <div className="checkpoint-stack" key={step}>
       <div className="checkpoint-page">

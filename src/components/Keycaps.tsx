@@ -51,6 +51,8 @@ export default function Keycaps() {
         <rect width="400" height="320" mask="url(#guide-mask)" fill="url(#isometric)"/>
         <path d="M62 62h12m-6 -6v12m258 162h12m-6 -6v12M62 230h12m-6 -6v12M326 62h12m-6 -6v12" stroke="#ff670d" strokeWidth="1.2"/>
         <path d="M200 62L354 160Q372 173 354 186L210 277Q200 283 190 277L46 186Q28 173 46 160Z" fill="#562804" opacity=".23" style={{filter:'blur(13px)'}}/>
+        <path className="key-wave" d="M190 59Q200 53 210 59L367 159Q386 171 367 183L210 283Q200 289 190 283L33 183Q14 171 33 159Z"
+          fill="none" stroke="var(--orange)" strokeWidth="1.5" opacity="0" />
       </svg>
       <Link href="/projects" className="key top-key" aria-label="All projects" title="All projects">
         <Key><CodeXml size={34} strokeWidth={2.6} /></Key>
@@ -65,6 +67,7 @@ export default function Keycaps() {
       <Link href="/about" className="key front-key" aria-label="About me" title="About me">
         <Key orange><Mark /></Key>
       </Link>
+      <span className="key-hint" aria-hidden="true" />
     </div>
   )
 }
