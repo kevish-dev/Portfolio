@@ -8,7 +8,7 @@ export const dynamic = 'force-static'
 export function GET() {
   const entries = indexable.map(key => {
     const image = key === 'About' ? 'avatar' : key === 'museum' ? 'study-sync' :
-      key === 'love-leetcode' ? undefined : projects.find(p => p.slug === key)?.image
+      projects.find(p => p.slug === key)?.image
     const images = image ? [image + '.webp'] : []
     if (key === 'unchartedos') images.push('unchartedos-lyrics.png')
     if (key === 'neutron-2025') images.push('university-fest.webp')

@@ -25,13 +25,13 @@ export const projects = [
     tags: ['Swift', 'AppKit', 'Core Audio'], repo: github + '/UnchartedOS'
   },
   {
-    name: 'PeerSupport', slug: 'peersupport', repositoryName: 'PeerSupport', type: 'Client', color: 'blue', mark: 'PS',
+    name: 'PeerSupport', slug: 'peersupport', image: 'peersupport-site', repositoryName: 'PeerSupport', type: 'Client', color: 'blue', mark: 'PS',
     summary: 'I connected mentor availability, payments and live video calls for students preparing for the CAT exam.',
     text: 'I built the flow from finding a mentor and booking a time slot to paying and joining a video session. Mentors manage availability and bookings from their dashboard.',
     tags: ['Next.js', 'Socket.IO', 'Agora'], live: 'https://peersupport.space/'
   },
   {
-    name: 'Hangover Trails', slug: 'hangover-trails', repositoryName: 'Hangover', type: 'Client', color: 'sand', mark: 'HT',
+    name: 'Hangover Trails', slug: 'hangover-trails', image: 'hangover-trails-site', repositoryName: 'Hangover', type: 'Client', color: 'sand', mark: 'HT',
     summary: 'Trip bookings, traveler lists and payments in one operations dashboard.',
     text: 'I connected the booking website to the travel team’s CRM. The same system handles trip itineraries, traveler details, payment records and day-to-day operations.',
     tags: ['React', 'PostgreSQL', 'Razorpay'], live: 'https://hangovertrails.com/'
@@ -55,31 +55,31 @@ export const projects = [
     tags: ['Swift', 'SwiftUI', 'SwiftData'], repo: github + '/FitOut'
   },
   {
-    name: 'marvel-counter (HeroCount)', slug: 'herocount', type: 'Independent', color: 'red', mark: 'HC',
+    name: 'marvel-counter (HeroCount)', slug: 'herocount', image: 'herocount-site', type: 'Independent', color: 'red', mark: 'HC',
     summary: 'Animated visitor counters for developer profiles.',
     text: 'I built a serverless API that increments a persistent counter and returns an embeddable SVG. Redis stores the counts and supports rate limiting.',
     tags: ['Node.js', 'Redis', 'Vercel'], repo: github + '/marvel-counter', live: 'https://herocount.kevish.dev/'
   },
   {
-    name: 'carpet-studio', slug: 'carpet-studio', type: 'Independent', mark: 'CS', color: 'red',
+    name: 'carpet-studio', slug: 'carpet-studio', image: 'carpet-studio-site', type: 'Independent', mark: 'CS', color: 'red',
     summary: 'A woven cover for Mac desktop icons. Lift a corner to peek underneath.',
     text: 'I built Carpet Studio as a macOS menu bar app. Drag the rug over a pile of desktop icons, resize it to fit and pull back a corner when you need a file. Everything stays where Finder left it.',
-    tags: ['Swift', 'AppKit', 'macOS'], repo: github + '/carpet-studio'
+    tags: ['Swift', 'AppKit', 'macOS'], repo: github + '/carpet-studio', live: 'https://carpet-studio-kevish.sacredsun4096.chatgpt.site/'
   },
   {
-    name: 'Love LeetCode platform', slug: 'love-leetcode', image: 'loveleetcode', type: 'Independent',
+    name: 'Love LeetCode platform', slug: 'love-leetcode', image: 'love-leetcode-site', type: 'Independent',
     summary: 'A place to practice data structures and algorithms.',
     text: 'I built a coding practice platform with curated problems, custom playlists and progress tracking. By December 2026, 200+ people had registered. I used Monaco Editor for editing and Judge0 for test execution.',
-    tags: ['Next.js', 'PostgreSQL', 'Judge0'], repo: github + '/love-leetcode-platform'
+    tags: ['Next.js', 'PostgreSQL', 'Judge0'], repo: github + '/love-leetcode-platform', live: 'https://leetcode.kevish.dev/'
   },
   {
-    name: 'Health-UP', slug: 'health-up', type: 'Independent', image: 'health-up',
+    name: 'Health-UP', slug: 'health-up', image: 'health-up-site', type: 'Independent',
     summary: 'A dashboard for workout plans and progress.',
     text: 'I built the React frontend for a fitness tracker. It brings workout plans, nutrition records and progress views into a single signed-in experience.',
     tags: ['JavaScript', 'React', 'Tailwind CSS'], repo: github + '/Health-UP', live:'https://health-up-weld.vercel.app/'
   },
   {
-    name: 'Neutron 2.0 (2025)', slug: 'neutron-2025', repositoryName: 'neutron2.0-Windows95', type: 'Community', image: 'neutron',
+    name: 'Neutron 2.0 (2025)', slug: 'neutron-2025', image: 'neutron-2025-site', repositoryName: 'neutron2.0-Windows95', type: 'Community',
     summary: 'The website for our university tech festival.',
     text: 'I worked with the organizing team on event information, schedules and registration. My part included the interactive frontend and APIs for the festival site.',
     tags: ['React', 'Tailwind CSS', 'APIs'], live:'https://neutron2-0-windows95.vercel.app/'
@@ -91,7 +91,7 @@ export const projects = [
     tags: ['React', 'Node.js', 'MongoDB'], repo: 'https://github.com/DCODE-HQ/DCODE-platform'
   },
   {
-    name: 'GDMI', slug: 'gdmi', type: 'Client', color: 'gold', mark: 'GD',
+    name: 'GDMI', slug: 'gdmi', image: 'gdmi-site', type: 'Client', color: 'gold', mark: 'GD',
     summary: 'AI-assisted jewellery valuation.',
     text: 'I built a calculator that reads jewellery tags and lets staff check or enter the details by hand. The app combines those inputs with rates and keeps a valuation history.',
     tags: ['TypeScript', 'React', 'Firestore'], live: 'https://gdmi.in/'

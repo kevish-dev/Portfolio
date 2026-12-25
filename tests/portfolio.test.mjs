@@ -118,10 +118,11 @@ test('the audit keeps evidence and search metadata aligned',()=>{
     if (p.repo) assert.equal(article.about.hasPart.codeRepository,p.repo)
   }
   assert.ok(!indexable.includes('university-fest'))
-  assert.ok(!pages['love-leetcode'].project.live)
+  assert.equal(pages['love-leetcode'].project.live,'https://leetcode.kevish.dev/')
+  assert.match(read(paths['love-leetcode']+'index.md'), /hosted problem list was unavailable/)
   assert.equal(structured('Article').mainEntity.about['@id'],absolute('unchartedos')+'#project')
   assert.match(read('llms-full.txt'), /ring.write\(data, at: time - presentationLatency\)/)
-  assert.doesNotMatch(read('llms-full.txt'), /loveleetcode\.in|leetcode\.kevish\.dev|LoveLeetCode/)
+  assert.doesNotMatch(read('llms-full.txt'), /loveleetcode\.in|LoveLeetCode/)
 })
 
 test('featured websites and screenshots match their case studies', async () => {

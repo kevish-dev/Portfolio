@@ -40,9 +40,10 @@ export default function ProjectPage({ params }: Props) {
   const next = projects[projects.indexOf(project) + 1]
   const isMac = slug === 'unchartedos'
   const festival = slug === 'neutron-2025'
-  const screenshot = project.image && project.imageAlt && slug !== 'love-leetcode' && (
+  const landingPage = slug === 'love-leetcode' || slug === 'health-up'
+  const screenshot = project.image && project.imageAlt && (
     <Image src={project.image} alt={project.imageAlt} width={project.preview ? 1440 : 1024}
-      height={project.preview ? 900 : slug === 'dcode' ? 560 : slug === 'health-up' ? 578 : 576}
+      height={project.preview ? 900 : slug === 'dcode' ? 560 : 576}
       priority sizes="(max-width: 800px) 90vw, 740px" />
   )
 
@@ -57,7 +58,7 @@ export default function ProjectPage({ params }: Props) {
       {slug === 'love-leetcode' && <p><strong>200+ registrations by December 2026.</strong> The hosted problem list was unavailable when I checked. Try the local exercise below.</p>}
       {slug === 'health-up' && <p>The public landing page uses sample figures, including the 2M+ user count. Workouts and personal progress require sign-in.</p>}
       <div className="resources case-links">
-        {liveDemo && <a className="solid" href={liveDemo}>{festival ? 'Windows 95 design' : slug === 'health-up' ? 'View landing page' : 'Visit ' + title} <ArrowUpRight size={16}/></a>}
+        {liveDemo && <a className="solid" href={liveDemo}>{festival ? 'Windows 95 design' : landingPage ? 'View landing page' : 'Visit ' + title} <ArrowUpRight size={16}/></a>}
         {isMac && <a data-action="release" href={mac + '/releases/latest'}>Get UnchartedOS <ArrowUpRight size={16}/></a>}
         {sourceCode && <a href={sourceCode} data-action="repository">Source on GitHub ↗</a>}
         {slug === 'love-leetcode' && <a href="https://github.com/kevish-dev/love-leetcode-backend" data-action="repository">Backend ↗</a>}
@@ -68,7 +69,7 @@ export default function ProjectPage({ params }: Props) {
       {!project.preview && <CaseExample slug={slug} />}
       {screenshot && (
         <figure>
-          {project.preview && liveDemo
+          {liveDemo
             ? <a href={liveDemo} aria-label={`Visit ${title} website`}>{screenshot}</a>
             : screenshot}
           <figcaption>{festival ? 'Neutron 2.0 · Windows 95 design with desktop-style navigation.' : project.imageAlt}</figcaption>

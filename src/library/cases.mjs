@@ -46,6 +46,7 @@ export const cases = {
     title: 'Carpet Studio — A movable rug for the Mac desktop',
     description: 'How Kevish Sewliya used AppKit, a curved mesh and spring motion to cover Finder icons with a rug that lifts at the corner.',
     role: 'Independent developer · macOS preview',
+    alt: 'Carpet Studio demo with a red woven rug covering sample files on a Mac desktop.',
     sections: [
       ['Where did my files go?', 'I wanted a clear desktop for a few minutes without moving a single document. The rug sits over the icons. Move it aside and the files are still in the same positions.'],
       ['Three gestures on one surface', 'The middle of the rug moves it. The lower-right corner changes its size. Pulling the upper-right corner inward reveals the desktop. Space or Return can hold the corner open while the rug has focus.'],
@@ -80,7 +81,7 @@ export const cases = {
     title: 'Love LeetCode — Coding Practice Platform',
     description: 'Kevish Sewliya built Love LeetCode to connect curated DSA problems, a browser editor, Judge0 execution and personal progress tracking.',
     role: 'Full-stack developer',
-    alt: 'Love LeetCode homepage with a link to begin a data structures and algorithms learning path',
+    alt: 'Love LeetCode landing page with links to start practicing and explore learning paths.',
     sections: [
       ['Where should I start practicing?', 'A blank editor and a long list of problems leave the learner with two jobs. They have to choose a problem and solve it. I organized problems by pattern, difficulty and frequency, with four levels for people who prefer a guided path.'],
       ['Which version is this?', 'The earlier React client is in love-leetcode-frontend. The Next.js client is in love-leetcode-platform. The separate Express backend uses Prisma. This case study describes the Next.js and PostgreSQL version.'],
@@ -92,6 +93,7 @@ export const cases = {
     title: 'Hangover Trails booking platform',
     description: 'A client project by Kevish Sewliya connecting trip listings, bookings, traveler records, Razorpay payments and a travel operations dashboard.',
     role: 'Freelance software engineer',
+    alt: 'Hangover Trails itinerary for Mechuka with the valley in the background.',
     sections: [
       ['What happens after checkout?', 'For the traveler, a successful booking is the end of checkout. For the agency, it starts a list of tasks. Staff still need the itinerary, the people on the trip and a record of what was paid. I built both the customer booking flow and the CRM used by the travel team.'],
       ['One booking, several travelers', 'Imagine one person booking a trip for three friends. Counting checkout records would give the wrong headcount. I kept bookings, individual traveler details and payment records distinct so staff could answer each question from the relevant record.'],
@@ -102,6 +104,7 @@ export const cases = {
     title: 'PeerSupport mentorship marketplace',
     description: 'How Kevish Sewliya connected mentor profiles, scheduling, payments, refunds and video sessions for students preparing for the CAT exam.',
     role: 'Freelance software engineer',
+    alt: 'PeerSupport mentor search and an illustration of a one-to-one video call.',
     sections: [
       ['What does a student book?', 'A student preparing for the CAT exam chooses a mentor and an available time. The mentor needs to publish availability and see upcoming sessions. I built the marketplace around the appointment that those two views share.'],
       ['Connecting a payment to a conversation', 'I used PostgreSQL and Prisma for the booking data and integrated Razorpay for payments and refunds. A payment record answers whether money moved. The appointment answers who should meet and when. Keeping both visible makes a cancellation much easier to interpret.'],
@@ -112,6 +115,7 @@ export const cases = {
     title: 'GDMI jewellery calculator',
     description: 'Kevish Sewliya’s client work on a jewellery pricing tool that combines AI-assisted tag reading, manual input, rates and valuation history.',
     role: 'Freelance software engineer',
+    alt: 'GDMI calculator showing live metal rates and the option to enter jewellery details manually.',
     sections: [
       ['Where does AI help?', 'Reading a small jewellery tag and typing the same fields into a calculator is repetitive. I added a scanning path that suggests values from the tag. Staff can review those values, fix a mistaken reading or enter the details manually.'],
       ['Why keep manual entry?', 'A blurred digit can change the calculation even when the rest of the tag reads correctly. Having both paths makes it possible to continue with a damaged tag. The calculation uses the reviewed fields and rates, so the person using the tool can see what went into the result.'],
@@ -123,6 +127,7 @@ export const cases = {
     title: 'marvel-counter — HeroCount SVG visitor counter',
     description: 'How Kevish Sewliya built a serverless SVG counter for GitHub profiles with Redis, animated digits, rate limits and a read-only preview.',
     role: 'Independent developer',
+    alt: 'HeroCount homepage showing a row of pixel characters holding visitor counts.',
     sections: [
       ['Why return an image?', 'A GitHub profile README can display an image hosted elsewhere. That makes an image request a useful interface for a counter. I built a Vercel function that returns an SVG with seven animated characters, each holding one digit.'],
       ['Where does the count live?', 'Serverless functions can handle consecutive requests on different instances. The count lives in Redis so the next request can pick up the same value. The renderer formats the number into seven positions, including leading zeroes, before drawing the signs.'],
@@ -133,7 +138,7 @@ export const cases = {
     title: 'Neutron 2.0 festival website',
     description: 'Kevish Sewliya’s work on the 2025 Neutron festival website for Newton School of Technology and Rishihood University, from schedules to registration.',
     role: 'Developer on the university festival team',
-    alt: 'Neutron 2.0 festival homepage with a desktop-inspired event navigation interface',
+    alt: 'Neutron 2.0 festival desktop with event shortcuts and an artist window.',
     sections: [
       ['How do you navigate a festival?', 'Someone arriving from a workshop announcement already knows what they want. A first-time visitor may want to compare the competitions. Our team had to make both journeys work while giving the second edition of Neutron its own visual identity.'],
       ['Two approaches to the same information', 'The retro version puts the festival and countdown first. The desktop-inspired version uses familiar windows and icons to explore the program. In both designs, the useful unit is an event, with a description, a place on the schedule and a way to register.'],
@@ -145,7 +150,7 @@ export const cases = {
     title: 'Health Up fitness dashboard',
     description: 'A look at Kevish Sewliya’s React frontend for Health Up, including Google sign-in, workout plans, nutrition records and progress views.',
     role: 'Frontend developer',
-    alt: 'Health Up landing page with workout equipment and navigation to the tracking dashboard',
+    alt: 'Health-UP landing page with workout equipment and a link to get started.',
     sections: [
       ['What belongs on the dashboard?', 'Opening a plan before a workout and checking progress afterward are different tasks. I split the frontend into views for workout plans, nutrition records and progress so someone could return to a specific task.'],
       ['The boundary between sign-in and tracking', 'I built the React interface and Google sign-in flow. The public page introduces the tracker. After sign-in, the interface can show the person’s own records. The backend is maintained in a separate repository.'],
