@@ -40,6 +40,11 @@ export default function ProjectPage({ params }: Props) {
   const next = projects[projects.indexOf(project) + 1]
   const isMac = slug === 'unchartedos'
   const festival = slug === 'neutron-2025'
+  const screenshot = project.image && project.imageAlt && slug !== 'love-leetcode' && (
+    <Image src={project.image} alt={project.imageAlt} width={project.preview ? 1440 : 1024}
+      height={project.preview ? 900 : slug === 'dcode' ? 560 : slug === 'health-up' ? 578 : 576}
+      priority sizes="(max-width: 800px) 90vw, 740px" />
+  )
 
   return <PageShell>
     <StructuredData page={slug} />
@@ -52,23 +57,25 @@ export default function ProjectPage({ params }: Props) {
       {slug === 'love-leetcode' && <p><strong>200+ registrations by December 2026.</strong> The hosted problem list was unavailable when I checked. Try the local exercise below.</p>}
       {slug === 'health-up' && <p>The public landing page uses sample figures, including the 2M+ user count. Workouts and personal progress require sign-in.</p>}
       <div className="resources case-links">
-        {isMac && <a className="solid" data-action="release" href={mac + '/releases/latest'}>Get UnchartedOS <ArrowUpRight size={16}/></a>}
         {liveDemo && <a className="solid" href={liveDemo}>{festival ? 'Windows 95 design' : slug === 'health-up' ? 'View landing page' : 'Visit ' + title} <ArrowUpRight size={16}/></a>}
+        {isMac && <a data-action="release" href={mac + '/releases/latest'}>Get UnchartedOS <ArrowUpRight size={16}/></a>}
         {sourceCode && <a href={sourceCode} data-action="repository">Source on GitHub ↗</a>}
         {slug === 'love-leetcode' && <a href="https://github.com/kevish-dev/love-leetcode-backend" data-action="repository">Backend ↗</a>}
         {isMac && <a href="#sync">See how sync works ↓</a>}
         {festival && <a href="https://neutron2-0-retro.vercel.app/">Retro design ↗</a>}
         {slug === 'dcode' && <a href={dcode + '/pull/17'}>My data model changes ↗</a>}
       </div>
-      <CaseExample slug={slug} />
-      {slug === 'love-leetcode' ? <PracticeExample /> : project.image && project.imageAlt && (
+      {!project.preview && <CaseExample slug={slug} />}
+      {screenshot && (
         <figure>
-          <Image src={project.image} alt={project.imageAlt} width={1024}
-            height={isMac ? 665 : slug === 'dcode' ? 560 : slug === 'health-up' ? 578 : 576}
-            priority sizes="(max-width: 800px) 90vw, 740px" />
+          {project.preview && liveDemo
+            ? <a href={liveDemo} aria-label={`Visit ${title} website`}>{screenshot}</a>
+            : screenshot}
           <figcaption>{festival ? 'Neutron 2.0 · Windows 95 design with desktop-style navigation.' : project.imageAlt}</figcaption>
         </figure>
       )}
+      {project.preview && <CaseExample slug={slug} />}
+      {slug === 'love-leetcode' && <PracticeExample />}
       {isMac && <>
         <figure>
           <Image src="/images/unchartedos-lyrics.png" width={3024} height={1964} alt="UnchartedOS expanded lyrics beside the music controls" sizes="(max-width: 800px) 90vw, 740px" />

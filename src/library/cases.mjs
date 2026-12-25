@@ -2,6 +2,7 @@
 export const cases = {
   'context-portal': {
     title: 'Context-Portal — Resume a Codex task from a checkpoint',
+    alt: 'Context Portal homepage with a glowing pixel-art portal and links to setup and documentation.',
     description: 'How Kevish Sewliya built a local Python helper that saves Codex task requirements, verification results and next actions across sessions.',
     role: 'Independent developer',
     sections: [
@@ -55,7 +56,7 @@ export const cases = {
     title: 'UnchartedOS — Sync Audio Across Macs',
     description: 'Kevish Sewliya’s native Mac app brings playback controls and timed lyrics to the lock screen and shares system audio with nearby Macs.',
     role: 'Independent developer',
-    alt: 'UnchartedOS showing album artwork and playback controls across the Mac lock screen',
+    alt: 'UnchartedOS homepage with the Mac download and a mini player over a mountain sunset.',
     sections: [
       ['What happens when the Mac locks?', 'The music keeps playing in its original app. I wanted to see the track, change it and follow the lyrics without unlocking my Mac. The player reads Now Playing information and sends commands back to the source. That lets it follow a change from a music app to a browser tab.'],
       ['Getting a window onto the lock screen', 'I used SwiftUI and AppKit for the interface, MediaRemote for playback information and SkyLight for window placement. Those last two are private macOS frameworks. A system update can change their behavior, so I keep the parts that talk to them separate from the lyrics and artwork views.'],

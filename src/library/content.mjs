@@ -11,13 +11,15 @@ export const social = [
 // Editorial order drives featured work, case navigation, search and public exports.
 export const projects = [
   {
-    name: 'Context-Portal', slug: 'context-portal', type: 'Independent', mark: 'CP', color: 'sand',
+    name: 'Context-Portal', slug: 'context-portal', image: 'context-portal', type: 'Independent', mark: 'CP', color: 'sand',
+    live: 'https://contextportal.kevish.dev/',
     summary: 'A local checkpoint that lets me pick up a Codex task after the chat is gone.',
     text: 'I built a Python tool that saves a task’s requirements, progress and next action alongside a reference to its Git project. When I start a new Codex session, I can compare that checkpoint with the files on disk.',
     tags: ['Python', 'Git', 'Codex'], repo: github + '/Context-Portal'
   },
   {
-    name: 'UnchartedOS', slug: 'unchartedos', image: 'unchartedos', type: 'Independent',
+    name: 'UnchartedOS', slug: 'unchartedos', image: 'unchartedos-site', type: 'Independent',
+    live: 'https://unchartedos.kevish.dev/',
     summary: 'Shared playback and timed lyrics on macOS.',
     text: 'I built a native macOS app with desktop and lock-screen controls, synced lyrics and shared playback for up to eight guest Macs on the local network.',
     tags: ['Swift', 'AppKit', 'Core Audio'], repo: github + '/UnchartedOS'

@@ -4,25 +4,26 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { projects, type Project } from '@/data/projects'
 import ListenPreview from './ListenPreview'
+import FeaturedPreview from './FeaturedPreview'
 import { CheckpointArt, SessionArt } from './ProjectArt'
 
 const category = (slug: string) => catalog.find(p => p.slug === slug)?.type
 
-function ProjectArt({ slug }: { slug: string }) {
-  if (slug === 'context-portal') return <CheckpointArt />
-  if (slug === 'unchartedos') return <ListenPreview />
-  if (slug === 'peersupport') return <SessionArt />
-  return null
-}
-
 function Featured({ project }: { project: Project }) {
+  const { preview } = project
   return (
     <article className="featured" data-kind={category(project.slug)}>
       <Link href={`/projects/${project.slug}`}>
         <h3>{project.title} <ArrowUpRight size={18} /></h3>
         <p>{project.summary}</p>
       </Link>
-      <ProjectArt slug={project.slug} />
+      {preview && project.image && project.imageAlt && project.liveDemo && (
+        <FeaturedPreview title={project.title} href={project.liveDemo}
+          image={project.image} alt={project.imageAlt} preview={preview}>
+          {preview === 'checkpoint' ? <CheckpointArt /> : <ListenPreview />}
+        </FeaturedPreview>
+      )}
+      {project.slug === 'peersupport' && <SessionArt />}
     </article>
   )
 }

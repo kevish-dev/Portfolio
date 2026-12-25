@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import sharp from 'sharp'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -121,6 +122,22 @@ test('the audit keeps evidence and search metadata aligned',()=>{
   assert.equal(structured('Article').mainEntity.about['@id'],absolute('unchartedos')+'#project')
   assert.match(read('llms-full.txt'), /ring.write\(data, at: time - presentationLatency\)/)
   assert.doesNotMatch(read('llms-full.txt'), /loveleetcode\.in|leetcode\.kevish\.dev|LoveLeetCode/)
+})
+
+test('featured websites and screenshots match their case studies', async () => {
+  const listings = JSON.parse(read('projects.json'))
+  for (const [slug, site] of [
+    ['context-portal', 'https://contextportal.kevish.dev/'],
+    ['unchartedos', 'https://unchartedos.kevish.dev/'],
+  ]) {
+    const project = pages[slug].project
+    assert.equal(project.live, site)
+    assert.equal(listings.find(item => item.url === absolute(slug)).website, site)
+    assert.equal(structured(slug).mainEntity.about.url, site)
+    assert.ok(read(paths[slug]+'index.md').includes(`[Project website](${site})`))
+    const {width, height} = await sharp(`public/images/${project.image}.webp`).metadata()
+    assert.equal(width / height, 8 / 5)
+  }
 })
 
 test('project discovery follows the activity list and retains the existing canonical paths', () => {

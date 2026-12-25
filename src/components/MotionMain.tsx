@@ -72,7 +72,7 @@ function checkpointPulse(scene: Element) {
     { attr: { 'stroke-dashoffset': -1 }, duration: .94, stagger: .07, ease: 'power1.inOut', overwrite: 'auto' })
 }
 
-function enterView(element: Element) {
+export function enterView(element: Element) {
   if (element.matches('.flight')) return flyPlane(element)
   const select = gsap.utils.selector(element)
   const timeline = gsap.timeline({ defaults: { duration: .45, ease: 'power3.out' } })
@@ -128,7 +128,7 @@ export default function MotionMain({ children, className }: { children: React.Re
           context.enter(entry.target)
         }
       }, { threshold: .12 })
-      main.querySelectorAll('.featured > :is(.checkpoint-scene,.music-scene,.session-scene), .flight, .rows:not([data-collection]) > .row, .tool-list > div, .case-study > section, .library .post')
+      main.querySelectorAll('.featured > :is(.featured-preview,.session-scene), .flight, .rows:not([data-collection]) > .row, .tool-list > div, .case-study > section, .library .post')
         .forEach(element => observer.observe(element))
       return () => {
         observer.disconnect()
